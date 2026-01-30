@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ka" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandro Katamadze | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .lang-btn {
+            transition: all 0.3s ease;
+        }
+        .lang-btn.active {
+            background-color: #6366f1;
+            color: white;
+        }
+        .project-card {
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .scroll-top {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .faq-answer.open {
+            max-height: 500px;
+        }
+        .skill-badge {
+            transition: all 0.2s;
+        }
+        .skill-badge:hover {
+            transform: scale(1.05);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#ec4899',
+                        dark: '#0f172a',
+                        'dark-light': '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-dark text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+<!-- Navigation -->
+<nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+            <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <span class="text-2xl font-bold gradient-text">SK.</span>
+                <button onclick="toggleDark()" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-moon dark:hidden text-gray-600"></i>
+                    <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                </button>
+            </div>
+
+            <div class="hidden lg:flex space-x-6 items-center text-sm">
+                <a href="#home" class="hover:text-primary transition-colors" data-i18n="nav_home">მთავარი</a>
+                <a href="#about" class="hover:text-primary transition-colors" data-i18n="nav_about">ჩემ შესახებ</a>
+                <a href="#education" class="hover:text-primary transition-colors" data-i18n="nav_education">განათლება</a>
+                <a href="#experience" class="hover:text-primary transition-colors" data-i18n="nav_experience">გამოცდილება</a>
+                <a href="#services" class="hover:text-primary transition-colors" data-i18n="nav_services">სერვისები</a>
+                <a href="#certifications" class="hover:text-primary transition-colors" data-i18n="nav_cert">სერთიფიკატები</a>
+                <a href="#projects" class="hover:text-primary transition-colors" data-i18n="nav_projects">პროექტები</a>
+                <a href="#skills" class="hover:text-primary transition-colors" data-i18n="nav_skills">უნარები</a>
+                <a href="#blog" class="hover:text-primary transition-colors" data-i18n="nav_blog">ბლოგი</a>
+                <a href="#contact" class="hover:text-primary transition-colors" data-i18n="nav_contact">კონტაქტი</a>
+
+                <div class="flex items-center bg-gray-200 dark:bg-gray-700 rounded-full p-1 ml-2">
+                    <button onclick="changeLanguage('ka')" id="btn-ka" class="lang-btn px-3 py-1 rounded-full text-xs font-medium active">KA</button>
+                    <button onclick="changeLanguage('en')" id="btn-en" class="lang-btn px-3 py-1 rounded-full text-xs font-medium">EN</button>
+                </div>
+            </div>
+
+            <div class="lg:hidden flex items-center">
+                <button onclick="toggleMobileMenu()" class="p-2 rounded-md text-gray-700 dark:text-gray-300">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden glass border-t border-gray-200 dark:border-gray-700 max-h-screen overflow-y-auto">
+        <div class="px-4 pt-2 pb-4 space-y-1">
+            <a href="#home" class="block px-3 py-2 rounded-md hover:bg-primary/10" data-i18n="nav_home">მთავარი</a>
+            <a href="#about" class="block px-3 py-2 rounded-md hover:bg-primary/10" data-i18n="nav_about">ჩემ შესახებ</a>
+            <a href="#education" class="block px-3 py-2 rounded-md hover:bg-primary/10" data-i18n="nav_education">განათლება</a>
+            <a href="#experience" class="block px-3 py-2 rounded-md hover:bg-primary/10" data-i18n="nav_experience">გამოცდილება</a>
+            <a href="#services" class="block px-3 py-2 rounded-md hover:bg-primary/10" data-i18n="nav_services">სერვისები</a>
+            <a href="#certifications" class="block px-3 py-2 rounded-md hover:bg-primary/10" data-i18n="nav_cert">სერთიფიკატები</a>
+            <a href="#projects" class="block px-3 py-2 rounded-md hover:bg-primary/10" data-i18n="nav_projects">პროექტები</a>
+            <a href="#skills" class="block px-3 py-2 rounded-md hover:bg-primary/10" data-i18n="nav_skills">უნარები</a>
+            <a href="#blog" class="block px-3 py-2 rounded-md hover:bg-primary/10" data-i18n="nav_blog">ბლოგი</a>
+            <a href="#contact" class="block px-3 py-2 rounded-md bg-primary/20 text-primary" data-i18n="nav_contact">კონტაქტი</a>
+            <div class="flex items-center gap-2 px-3 py-2">
+                <button onclick="changeLanguage('ka')" class="lang-btn px-3 py-1 rounded-full text-xs font-medium active bg-gray-200 dark:bg-gray-700">KA</button>
+                <button onclick="changeLanguage('en')" class="lang-btn px-3 py-1 rounded-full text-xs font-medium bg-gray-200 dark:bg-gray-700">EN</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 pb-10">
+    <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-purple-500/10 to-pink-500/10 dark:from-indigo-500/5 dark:via-purple-500/5 dark:to-pink-500/5"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold mb-6 text-sm">
+                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    <span data-i18n="hero_available">მზად ვარ პროექტებისთვის</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                    <span data-i18n="hero_hi">გამარჯობა, მე ვარ</span> <span class="gradient-text">Sandro</span>
+                </h1>
+                <div class="text-2xl md:text-3xl text-primary font-semibold mb-6 h-10">
+                    <span id="typed-text"></span>
+                </div>
+                <p class="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed" data-i18n="hero_desc">
+                    ვაპროგრამებ ვებსაიტებს, მობილურ აპლიკაციებს და ჩეთბოტებს — სწრაფად, ეფექტურად და ხელმისაწვდომ ფასად. თუ გჭირდებათ ციფრული პროდუქტი, რომელიც არა მხოლოდ მშვენიერად გამოიყურება, არამედ მუშაობს, სწორ ადგილას ხართ.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                    <a href="#projects" class="px-8 py-4 rounded-full bg-primary text-white font-semibold hover:shadow-lg hover:scale-105 transition-all text-center">
+                        <i class="fas fa-rocket mr-2"></i><span data-i18n="btn_works">ნამუშევრები</span>
+                    </a>
+                    <a href="#contact" class="px-8 py-4 rounded-full border-2 border-primary text-primary font-semibold hover:bg-primary hover:text-white transition-all text-center">
+                        <i class="fas fa-envelope mr-2"></i><span data-i18n="btn_contact">დამიკავშირდით</span>
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap gap-4 items-center text-sm text-gray-600 dark:text-gray-400">
+                    <a href="#" class="flex items-center gap-2 hover:text-primary transition-colors">
+                        <i class="fas fa-mobile-alt"></i> <span data-i18n="try_mobile">მობილური ვერსია</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-2 hover:text-primary transition-colors">
+                        <i class="fas fa-file-alt"></i> <span data-i18n="download_cv">CV ჩამოტვირთვა</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-2 hover:text-primary transition-colors">
+                        <i class="fas fa-video"></i> <span data-i18n="watch_video">ვიდეო რეზიუმე</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-2 hover:text-primary transition-colors">
+                        <i class="fas fa-coffee"></i> Buy me a coffee ☕️
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative" data-aos="fade-left">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-3xl blur-3xl opacity-20"></div>
+                <div class="relative glass rounded-3xl p-8 border-2 border-white/50 dark:border-gray-700">
+                    <div class="aspect-square rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 flex items-center justify-center mb-6 overflow-hidden">
+                        <div class="text-center">
+                            <div class="text-8xl mb-4 animate-bounce">👨‍💻</div>
+                            <div class="text-gray-500 text-sm">Sandro Katamadze</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div class="p-4 rounded-xl bg-white/50 dark:bg-dark/50">
+                            <div class="text-3xl font-bold text-primary counter" data-target="308">0</div>
+                            <div class="text-xs text-gray-600 dark:text-gray-400 mt-1" data-i18n="visitors">ვიზიტორი</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white/50 dark:bg-dark/50">
+                            <div class="text-3xl font-bold text-secondary counter" data-target="50">0</div>
+                            <div class="text-xs text-gray-600 dark:text-gray-400 mt-1" data-i18n="projects_count">პროექტი</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-20 bg-white dark:bg-dark-light transition-colors duration-300">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-4xl font-bold mb-4"><span data-i18n="about_title">ჩემ შესახებ</span></h2>
+            <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+        </div>
+
+        <div class="glass rounded-3xl p-8 md:p-12 shadow-xl" data-aos="fade-up">
+            <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-6 text-center italic">
+                "My goal is to turn your idea into a real, working solution — with simplicity and style. Let's bring your vision to life."
+            </p>
+            <div class="prose dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 leading-relaxed space-y-4 text-justify">
+                <p data-i18n="about_p1">
+                    Hey there! I'm Sandro Katamadze—a passionate Fullstack, Mobile, and Arduino Developer, as well as a Narrative Designer. This website is your gateway to exploring my projects and diving deeper into my career journey.
+                </p>
+                <p data-i18n="about_p2">
+                    My adventure in the world of programming began at the age of 13, when curiosity led me to wonder how the websites and mobile apps I used daily were built. My first steps involved creating simple web pages using HTML, CSS, and JavaScript. But I quickly realized that I wanted to push my skills further.
+                </p>
+                <p data-i18n="about_p3">
+                    That's when I joined TBC Bank and Geolab, where I honed my expertise in mobile development and frontend technologies. These experiences opened the door to working on exciting projects for TBC Tech School and Geolab.
+                </p>
+                <p data-i18n="about_p4">
+                    Later, I explored the world of chatbots at Explorium, developing them for my personal website and the AnimaChatbotics platform. This journey greatly expanded my skills and perspectives. Additionally, I enhanced my expertise in cybersecurity and emerging technologies at IliaUni's Cyber Lab—UniLab.
+                </p>
+                <p data-i18n="about_p5">
+                    Currently, I'm studying at the Chiatura Multifunctional Center, where I'm diving deep into robotics, IT networks, and artificial intelligence through the GENAIEDU project. In 2024, I took on a major challenge—competing in the European Robotics Championship, a milestone in my journey.
+                </p>
+                <p data-i18n="about_p6">
+                    In 2025, I had the honor of participating in the international robotics championship held in Bari, Italy, which was a transformative experience that pushed my technical and creative abilities to new heights. That same year, I also took part in the Tech Camp Bakuriani technological hackathon, where I collaborated with talented innovators to tackle real-world challenges using cutting-edge technologies. Alongside that, I'm also a student at Skillwill's Neo University, specializing in Python development.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Education Section -->
+<section id="education" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-bold mb-4" data-i18n="edu_title">განათლება</h2>
+            <div class="w-20 h-1 bg-secondary mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6" data-aos="fade-up">
+            <!-- Current -->
+            <div class="space-y-4">
+                <h3 class="text-2xl font-bold text-primary mb-6 flex items-center gap-2">
+                    <i class="fas fa-graduation-cap"></i> <span data-i18n="current">მიმდინარე</span>
+                </h3>
+
+                <div class="glass rounded-xl p-6 border-l-4 border-primary">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">Geolab</h4>
+                        <span class="text-xs bg-primary/10 text-primary px-2 py-1 rounded">2024-2025</span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Mobile Development (Dart, Flutter, App Inventor)</p>
+                </div>
+
+                <div class="glass rounded-xl p-6 border-l-4 border-secondary">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">SkillWill Neo University</h4>
+                        <span class="text-xs bg-secondary/10 text-secondary px-2 py-1 rounded">2024-</span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Backend Development</p>
+                </div>
+
+                <div class="glass rounded-xl p-6 border-l-4 border-green-500">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">Explorium</h4>
+                        <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded">2024-2025</span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Chatbot Development (Python, Web, Narrative Design)</p>
+                </div>
+
+                <div class="glass rounded-xl p-6 border-l-4 border-purple-500">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">Chiatura Multifunctional Center</h4>
+                        <span class="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded">2024-</span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Robotics, IT Networks & Management, AI (GENAIEDU)</p>
+                </div>
+
+                <div class="glass rounded-xl p-6 border-l-4 border-blue-500">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">Coursera</h4>
+                        <span class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded">2025-</span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Introduction to AI and Machine Learning on Google Cloud</p>
+                </div>
+
+                <div class="glass rounded-xl p-6 border-l-4 border-orange-500">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">Georgian AI Association</h4>
+                        <span class="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded">2025-</span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Georgian AI Course (Python, Pandas, Linear Algebra)</p>
+                </div>
+            </div>
+
+            <!-- Completed -->
+            <div class="space-y-4">
+                <h3 class="text-2xl font-bold text-gray-600 mb-6 flex items-center gap-2">
+                    <i class="fas fa-check-circle"></i> <span data-i18n="completed">დასრულებული</span>
+                </h3>
+
+                <div class="glass rounded-xl p-6 border-l-4 border-gray-400">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">TBC Techschool X Geolab</h4>
+                        <span class="text-xs bg-gray-200 text-gray-600 px-2 py-1 rounded">2025</span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Front End (HTML, CSS) & Back-End Development (Python)</p>
+                </div>
+
+                <div class="glass rounded-xl p-6 border-l-4 border-gray-400">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">Algouni</h4>
+                        <span class="text-xs bg-gray-200 text-gray-600 px-2 py-1 rounded">2025</span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Front End (HTML, CSS, JS)</p>
+                </div>
+
+                <div class="glass rounded-xl p-6 border-l-4 border-gray-400">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">UniLab (IliaUni)</h4>
+                        <span class="text-xs bg-gray-200 text-gray-600 px-2 py-1 rounded">2025</span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Web Development (Python), Frontend (HTML, CSS, JS), C++, Scientific Python</p>
+                </div>
+
+                <div class="glass rounded-xl p-6 border-l-4 border-gray-400">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">TechWorld with Nana</h4>
+                        <span class="text-xs bg-gray-200 text-gray-600 px-2 py-1 rounded">2025</span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">IT Beginner's Course</p>
+                </div>
+
+                <div class="glass rounded-xl p-6 border-l-4 border-gray-400">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">Chiatura Center</h4>
+                        <span class="text-xs bg-gray-200 text-gray-600 px-2 py-1 rounded">2025</span>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Web Development (Java, Python), Android Development (Kotlin)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Working Experience -->
+<section id="experience" class="py-20 bg-white dark:bg-dark-light">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-bold mb-4" data-i18n="exp_title">სამუშაო გამოცდილება</h2>
+            <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+        </div>
+
+        <div class="space-y-8">
+            <!-- Nebula -->
+            <div class="glass rounded-2xl p-8 border-l-4 border-primary relative overflow-hidden" data-aos="fade-up">
+                <div class="absolute top-4 right-4 px-3 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 text-xs rounded-full font-semibold" data-i18n="present">მიმდინარე</div>
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-primary">Flutter Mobile Developer</h3>
+                        <p class="text-lg font-semibold">@ Nebula AI Hub</p>
+                    </div>
+                    <div class="mt-2 md:mt-0 text-gray-600 dark:text-gray-400 text-sm">
+                        Jan 2026 – Present | Georgia · Hybrid
+                    </div>
+                </div>
+                <ul class="space-y-2 text-gray-600 dark:text-gray-400 list-disc list-inside mb-4">
+                    <li>Developing scalable cross-platform mobile applications using Flutter</li>
+                    <li>Integrating Firebase services (Authentication, Firestore, Push Notifications)</li>
+                    <li>Designing responsive and animated user interfaces following modern UX principles</li>
+                    <li>Implementing state management with BLoC, Cubit, Provider, and Riverpod</li>
+                    <li>Integrating AI-powered features into mobile applications</li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 text-xs rounded-full">Figma</span>
+                    <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 text-xs rounded-full">Android Studio</span>
+                    <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900 text-orange-600 dark:text-orange-300 text-xs rounded-full">TensorFlow</span>
+                    <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300 text-xs rounded-full">Swagger / OpenAPI</span>
+                </div>
+            </div>
+
+            <!-- PetC -->
+            <div class="glass rounded-2xl p-8 border-l-4 border-secondary" data-aos="fade-up" data-aos-delay="100">
+                <div class="absolute top-4 right-4 px-3 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 text-xs rounded-full font-semibold" data-i18n="present">მიმდინარე</div>
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-secondary">Flutter Developer</h3>
+                        <p class="text-lg font-semibold">@ PetC</p>
+                    </div>
+                    <div class="mt-2 md:mt-0 text-gray-600 dark:text-gray-400 text-sm">
+                        Nov 2025 - Present | Georgia, Remote
+                    </div>
+                </div>
+                <ul class="space-y-2 text-gray-600 dark:text-gray-400 list-disc list-inside mb-4">
+                    <li>Developed cross-platform applications using Flutter</li>
+                    <li>Integrated Firebase (Auth, Firestore, Notifications)</li>
+                    <li>Created responsive UI with animations</li>
+                    <li>Worked with Cubit / Bloc state management</li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 text-xs rounded-full">Figma</span>
+                    <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 text-xs rounded-full">Android Studio</span>
+                </div>
+            </div>
+
+            <!-- Komokie -->
+            <div class="glass rounded-2xl p-8 border-l-4 border-purple-500" data-aos="fade-up" data-aos-delay="200">
+                <div class="absolute top-4 right-4 px-3 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 text-xs rounded-full font-semibold" data-i18n="present">მიმდინარე</div>
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-purple-500">Flutter Developer</h3>
+                        <p class="text-lg font-semibold">@ Komokie</p>
+                    </div>
+                    <div class="mt-2 md:mt-0 text-gray-600 dark:text-gray-400 text-sm">
+                        Nov 2025 – Present | Georgia, Hybrid
+                    </div>
+                </div>
+                <ul class="space-y-2 text-gray-600 dark:text-gray-400 list-disc list-inside mb-4">
+                    <li>Developed cross-platform applications using Flutter</li>
+                    <li>Integrated Firebase (Auth, Firestore, Notifications)</li>
+                    <li>Created responsive UI with animations</li>
+                    <li>Worked with Cubit / Bloc state management</li>
+                </ul>
+            </div>
+
+            <!-- Upwork -->
+            <div class="glass rounded-2xl p-8 border-l-4 border-green-500" data-aos="fade-up" data-aos-delay="300">
+                <div class="absolute top-4 right-4 px-3 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 text-xs rounded-full font-semibold" data-i18n="present">მიმდინარე</div>
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-green-500">Web And Mobile Developer</h3>
+                        <p class="text-lg font-semibold">@ Upwork</p>
+                    </div>
+                    <div class="mt-2 md:mt-0 text-gray-600 dark:text-gray-400 text-sm">
+                        Sep 2025 – Present | Georgia, Hybrid
+                    </div>
+                </div>
+                <ul class="space-y-2 text-gray-600 dark:text-gray-400 list-disc list-inside mb-4">
+                    <li>Create cross-platform applications using Flutter</li>
+                    <li>Create websites using Django and Flask</li>
+                    <li>Developed responsive UI with animations</li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 text-xs rounded-full">Flask</span>
+                </div>
+            </div>
+
+            <!-- Unilab -->
+            <div class="glass rounded-2xl p-8 border-l-4 border-yellow-500" data-aos="fade-up" data-aos-delay="400">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-yellow-500">Python Developer (Trainee)</h3>
+                        <p class="text-lg font-semibold">@ Unilab</p>
+                    </div>
+                    <div class="mt-2 md:mt-0 text-gray-600 dark:text-gray-400 text-sm">
+                        Sep 2025 - Nov 2025 | Georgia, Hybrid
+                    </div>
+                </div>
+                <ul class="space-y-2 text-gray-600 dark:text-gray-400 list-disc list-inside mb-4">
+                    <li>Developed websites using Flask</li>
+                    <li>Integrated APIs using FastAPI</li>
+                    <li>Worked with Database Management Systems</li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 text-xs rounded-full">Flask</span>
+                    <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 text-xs rounded-full">Swagger / OpenAPI</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-bold mb-4" data-i18n="services_title">ჩვენი სერვისები</h2>
+            <div class="w-20 h-1 bg-secondary mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass rounded-2xl p-8 text-center hover:scale-105 transition-transform" data-aos="fade-up">
+                <div class="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center mx-auto mb-4 text-blue-600 dark:text-blue-300 text-2xl">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2" data-i18n="service_mobile">Mobile Development</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm" data-i18n="service_mobile_desc">Designing and developing innovative mobile applications tailored to your needs.</p>
+            </div>
+
+            <div class="glass rounded-2xl p-8 text-center hover:scale-105 transition-transform" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-16 h-16 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center mx-auto mb-4 text-purple-600 dark:text-purple-300 text-2xl">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2" data-i18n="service_frontend">Frontend Development</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm" data-i18n="service_frontend_desc">Building visually stunning and user-friendly websites with modern technologies.</p>
+            </div>
+
+            <div class="glass rounded-2xl p-8 text-center hover:scale-105 transition-transform" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-16 h-16 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center mx-auto mb-4 text-green-600 dark:text-green-300 text-2xl">
+                    <i class="fas fa-server"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2" data-i18n="service_backend">Backend Development</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm" data-i18n="service_backend_desc">Developing robust and scalable server-side solutions, databases, and APIs, while also offering mentorship.</p>
+            </div>
+
+            <div class="glass rounded-2xl p-8 text-center hover:scale-105 transition-transform" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-16 h-16 rounded-full bg-orange-100 dark:bg-orange-900 flex items-center justify-center mx-auto mb-4 text-orange-600 dark:text-orange-300 text-2xl">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2" data-i18n="service_chatbot">Chatbot Development</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm" data-i18n="service_chatbot_desc">Creating intelligent AI-powered chatbots for businesses and personalized solutions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications" class="py-20 bg-white dark:bg-dark-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-bold mb-4" data-i18n="cert_title">სერთიფიკატები</h2>
+            <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Cert items -->
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up">
+                <i class="fas fa-certificate text-yellow-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">Masterclass: Fully Dynamic Pac-Man Game using JavaScript</h4>
+                    <span class="text-xs text-gray-500">IT Course</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="50">
+                <i class="fas fa-mobile-alt text-blue-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">Promoting User Management on Mobile Applications</h4>
+                    <span class="text-xs text-gray-500">IT Course</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-graduation-cap text-green-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">IT Beginner's Course</h4>
+                    <span class="text-xs text-gray-500">TechWorld with Nana</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="150">
+                <i class="fas fa-mobile-alt text-purple-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">TBC TechSchool X Geolab Mobile Development</h4>
+                    <span class="text-xs text-gray-500">2025</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-code text-orange-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">TBC TechSchool X Geolab Front-End (HTML, CSS)</h4>
+                    <span class="text-xs text-gray-500">2025</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="250">
+                <i class="fas fa-server text-blue-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">TBC TechSchool X Geolab Back-End Development (Python)</h4>
+                    <span class="text-xs text-gray-500">2025</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up">
+                <i class="fas fa-laptop-code text-indigo-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">Civic Education Hackathon</h4>
+                    <span class="text-xs text-gray-500">Hackathon</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="50">
+                <i class="fab fa-java text-red-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">Java Course</h4>
+                    <span class="text-xs text-gray-500">Programming</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-code text-blue-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">C++ Fundamentals</h4>
+                    <span class="text-xs text-gray-500">Programming</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="150">
+                <i class="fas fa-globe text-green-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">Web Development Course</h4>
+                    <span class="text-xs text-gray-500">Web</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-mobile-alt text-pink-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">App Development Course</h4>
+                    <span class="text-xs text-gray-500">Mobile</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="250">
+                <i class="fas fa-brain text-purple-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">GENAIEdu Course</h4>
+                    <span class="text-xs text-gray-500">AI</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up">
+                <i class="fab fa-python text-yellow-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">Unilab Python Course</h4>
+                    <span class="text-xs text-gray-500">Python</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="50">
+                <i class="fas fa-cloud text-blue-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">Google Cloud AI and Machine Learning</h4>
+                    <span class="text-xs text-gray-500">Coursera</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-server text-green-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">Skillwill Neo University - Backend Development</h4>
+                    <span class="text-xs text-gray-500">Python</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="150">
+                <i class="fas fa-mobile-alt text-blue-400 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">Masterclass: Build a Two-Screen Application</h4>
+                    <span class="text-xs text-gray-500">Flutter</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-shield-alt text-red-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">Bank of Georgia Cybersecurity Course</h4>
+                    <span class="text-xs text-gray-500">Cybersecurity</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4 flex items-center gap-3 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="250">
+                <i class="fas fa-shield-alt text-green-500 text-2xl"></i>
+                <div>
+                    <h4 class="font-semibold text-sm">Meta - Django Web Framework</h4>
+                    <span class="text-xs text-gray-500">Django</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-bold mb-4" data-i18n="projects_title">ჩემი პროექტები</h2>
+            <div class="w-20 h-1 bg-secondary mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Vepkhistyaosani Website -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up">
+                <div class="h-48 bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center">
+                    <i class="fas fa-book text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Vepkhistyaosani (The Knight in the Panther's Skin)</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Website dedicated to Shota Rustaveli's epic poem. Features admin panel and chatbot.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        <span data-i18n="visit_website">Visit Website</span> <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Vepkhistyaosani Mobile -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-48 bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                    <i class="fas fa-mobile-alt text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Vepkhistyaosani Mobile App</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Mobile App about Shota Rustaveli's poem.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        <span data-i18n="download_app">Download App</span> <i class="fas fa-download ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tourism Website -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                    <i class="fas fa-mountain text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Tourism Website - Chiatura</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Website about city of Chiatura, West Georgia.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        <span data-i18n="view_website">View Website</span> <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Psychobot -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up">
+                <div class="h-48 bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center">
+                    <i class="fas fa-brain text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">AI Chatbot - Psychobot</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Psychological Bot for mental health support.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        <span data-i18n="view_website">View Website</span> <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CIVLAB -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-48 bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                    <i class="fas fa-landmark text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">CIVLAB Mobile App</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Created for Civic Education Hackathon 2024. Bilingual civic education learning app.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        <span data-i18n="download_app">Download App</span> <i class="fas fa-download ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Storybook -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-48 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+                    <i class="fas fa-book-open text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Storybook Mobile App</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Educational app for Georgian children to learn Georgian language.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        <span data-i18n="download_app">Download App</span> <i class="fas fa-download ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Medea -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up">
+                <div class="h-48 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                    <i class="fas fa-user-md text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Georgian Psychological Bot - Medea</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Medea is a Georgian AI psychologist.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        Talk with Medea <i class="fas fa-comments ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Eka -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-48 bg-gradient-to-br from-teal-400 to-blue-500 flex items-center justify-center">
+                    <i class="fas fa-map-marked-alt text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Georgian Guide Bot - Eka</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Eka is a Georgian AI Guide of Chiatura.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        Talk with Eka <i class="fas fa-comments ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- AI Image Generator -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-48 bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center">
+                    <i class="fas fa-image text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">AI Image Generator</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Generate images using AI technology.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        <span data-i18n="download">Download</span> <i class="fas fa-download ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Image Converter -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up">
+                <div class="h-48 bg-gradient-to-br from-gray-500 to-gray-700 flex items-center justify-center">
+                    <i class="fas fa-file-pdf text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Image Converter</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Convert images to PDF format easily.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        Convert <i class="fas fa-exchange-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Translator -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-48 bg-gradient-to-br from-blue-400 to-indigo-600 flex items-center justify-center">
+                    <i class="fas fa-language text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">A Translator App</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Translator app with 100% accuracy.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        <span data-i18n="download_app">Download App</span> <i class="fas fa-download ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sandricksoni -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-48 bg-gradient-to-br from-green-400 to-cyan-500 flex items-center justify-center">
+                    <i class="fas fa-robot text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">AI Chatbot - Sandricksoni</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Revolutionizing digital conversations! AI-driven chatbot that understands and learns.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        Talk with Bot <i class="fas fa-comments ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Weather App -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up">
+                <div class="h-48 bg-gradient-to-br from-blue-300 to-blue-500 flex items-center justify-center">
+                    <i class="fas fa-cloud-sun text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Weather App using Vue.js</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">View weather anywhere. Currently in test mode and updates daily.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        View Weather <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tic Tac Toe -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-48 bg-gradient-to-br from-red-400 to-pink-600 flex items-center justify-center">
+                    <i class="fas fa-gamepad text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Tic Tac Toe Game Using React</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Classic Tic Tac Toe game built with React. Play against a friend!</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        Play Now <i class="fas fa-play ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Social Network -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-48 bg-gradient-to-br from-indigo-600 to-purple-700 flex items-center justify-center">
+                    <i class="fas fa-users text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Social Network using Django</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Full-featured social media platform. Users can sign up, create posts, follow others, like and comment.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        Visit Network <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- News App -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up">
+                <div class="h-48 bg-gradient-to-br from-gray-600 to-gray-800 flex items-center justify-center">
+                    <i class="fas fa-newspaper text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">The News App using React.js</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Real-time articles from various categories. Dark/light mode, bookmarking, sharing.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        View Website <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Video Calling -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                    <i class="fas fa-video text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Video Calling Website using Django & AgoraRTC</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Real-time video calling with unique room IDs.</p>
+                    <a href="#" class="inline-flex items-center text-primary hover:underline">
+                        View Website <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PetC -->
+            <div class="project-card glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-48 bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center">
+                    <i class="fas fa-paw text-6xl text-white/50"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">PetC - Collaborative Project</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">First platform in Georgia where pets have their own profiles. Digital community for pets.</p>
+                    <div class="flex gap-2 mt-4">
+                        <a href="#" class="text-xs bg-gray-800 text-white px-3 py-1 rounded-full">App Store</a>
+                        <a href="#" class="text-xs bg-green-600 text-white px-3 py-1 rounded-full">Play Store</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="py-20 bg-white dark:bg-dark-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-bold mb-4">Skills</h2>
+            <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+        </div>
+
+        <div class="space-y-8">
+            <!-- Languages -->
+            <div data-aos="fade-up">
+                <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-code text-primary"></i> Languages
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300">Python</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-yellow-100 dark:bg-yellow-900 text-yellow-700 dark:text-yellow-300">JavaScript</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300">Java</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300">TypeScript</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300">HTML</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300">CSS</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300">Dart</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300">Kotlin</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300">Go (Basics)</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300">C#</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300">Scratch</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300">C++</span>
+                </div>
+            </div>
+
+            <!-- Frameworks -->
+            <div data-aos="fade-up" data-aos-delay="100">
+                <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-layer-group text-secondary"></i> Frameworks & Tools
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800">Flask</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-green-100 dark:bg-green-900 text-green-700">Django</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-red-100 dark:bg-red-900 text-red-700">Django REST</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-cyan-100 dark:bg-cyan-900 text-cyan-700">React</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-green-100 dark:bg-green-900 text-green-700">Vue JS</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700">Flutter</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-green-100 dark:bg-green-900 text-green-700">Node.js</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-teal-100 dark:bg-teal-900 text-teal-700">FastAPI</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700">TensorFlow</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-orange-100 dark:bg-orange-900 text-orange-700">PyTorch</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700">Tailwind CSS</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800">Docker</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-orange-100 dark:bg-orange-900 text-orange-700">Git</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-green-100 dark:bg-green-900 text-green-700">Swagger</span>
+                </div>
+            </div>
+
+            <!-- Cloud & Others -->
+            <div data-aos="fade-up" data-aos-delay="200">
+                <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-cloud text-blue-500"></i> Cloud & Tools
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge px-4 py-2 rounded-full bg-orange-100 dark:bg-orange-900 text-orange-700">AWS</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700">Azure</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-red-100 dark:bg-red-900 text-red-700">GCP</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-yellow-100 dark:bg-yellow-900 text-yellow-700">Firebase</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800">Postman</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700">VS Code</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-green-100 dark:bg-green-900 text-green-700">Android Studio</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-purple-100 dark:bg-purple-900 text-purple-700">Figma</span>
+                    <span class="skill-badge px-4 py-2 rounded-full bg-red-100 dark:bg-red-900 text-red-700">PyCharm</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog -->
+<section id="blog" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-bold mb-4">My Blog</h2>
+            <p class="text-gray-600 dark:text-gray-400">Read my latest articles about technologies and programming.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <article class="glass rounded-2xl overflow-hidden hover:scale-105 transition-transform" data-aos="fade-up">
+                <div class="h-40 bg-gradient-to-br from-blue-400 to-blue-600"></div>
+                <div class="p-6">
+                    <h3 class="font-bold mb-2">Explore Chiatura & Psychobot</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Learn more about my web projects "EXPLORE CHIATURA" and "Psychobot".</p>
+                    <a href="#" class="text-primary hover:underline text-sm">Read More →</a>
+                </div>
+            </article>
+
+            <article class="glass rounded-2xl overflow-hidden hover:scale-105 transition-transform" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-40 bg-gradient-to-br from-green-400 to-teal-600"></div>
+                <div class="p-6">
+                    <h3 class="font-bold mb-2">CivLab - Civic Education App</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">A civic education platform designed to empower learners.</p>
+                    <a href="#" class="text-primary hover:underline text-sm">Read More →</a>
+                </div>
+            </article>
+
+            <article class="glass rounded-2xl overflow-hidden hover:scale-105 transition-transform" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-40 bg-gradient-to-br from-purple-400 to-pink-600"></div>
+                <div class="p-6">
+                    <h3 class="font-bold mb-2">Storybook - Georgian Educational App</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Georgian-language educational app for storytelling.</p>
+                    <a href="#" class="text-primary hover:underline text-sm">Read More →</a>
+                </div>
+            </article>
+
+            <article class="glass rounded-2xl overflow-hidden hover:scale-105 transition-transform" data-aos="fade-up" data-aos-delay="300">
+                <div class="h-40 bg-gradient-to-br from-yellow-400 to-orange-600"></div>
+                <div class="p-6">
+                    <h3 class="font-bold mb-2">Vepkhistyaosani Website</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Dedicated to Shota Rustaveli's epic poem with admin panel.</p>
+                    <a href="#" class="text-primary hover:underline text-sm">Read More →</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Contact & Newsletter -->
+<section id="contact" class="py-20 bg-white dark:bg-dark-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Contact Form -->
+            <div data-aos="fade-right">
+                <h2 class="text-4xl font-bold mb-8">Contact Me</h2>
+                <form class="glass rounded-2xl p-8 space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Full Name</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-dark border border-gray-200 dark:border-gray-700 focus:border-primary focus:outline-none transition-colors" placeholder="Your name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-dark border border-gray-200 dark:border-gray-700 focus:border-primary focus:outline-none transition-colors" placeholder="your@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Phone Number</label>
+                        <input type="tel" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-dark border border-gray-200 dark:border-gray-700 focus:border-primary focus:outline-none transition-colors" placeholder="+995 XXX XXX XXX">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Message</label>
+                        <textarea rows="4" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-dark border border-gray-200 dark:border-gray-700 focus:border-primary focus:outline-none transition-colors resize-none" placeholder="Enter your message"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl bg-primary text-white font-bold hover:shadow-lg transition-all">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Newsletter & FAQ -->
+            <div class="space-y-8" data-aos="fade-left">
+                <!-- Newsletter -->
+                <div class="glass rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold mb-4">Subscribe to Our Newsletter</h3>
+                    <form class="flex gap-2">
+                        <input type="email" class="flex-1 px-4 py-3 rounded-xl bg-white dark:bg-dark border border-gray-200 dark:border-gray-700 focus:border-primary focus:outline-none transition-colors" placeholder="Enter your email">
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-secondary text-white font-semibold hover:shadow-lg transition-all">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+
+                <!-- FAQ -->
+                <div class="glass rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold mb-6">Frequently Asked Questions</h3>
+                    <div class="space-y-4">
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+                            <button class="flex justify-between items-center w-full text-left font-semibold" onclick="toggleFaq(this)">
+                                <span>What technologies do you work with?</span>
+                                <i class="fas fa-chevron-down transition-transform"></i>
+                            </button>
+                            <div class="faq-answer mt-2 text-gray-600 dark:text-gray-400 text-sm">
+                                I work with Flutter, React, Vue.js, Django, Flask, Python, Firebase, and many other modern technologies.
+                            </div>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+                            <button class="flex justify-between items-center w-full text-left font-semibold" onclick="toggleFaq(this)">
+                                <span>Do you take freelance projects?</span>
+                                <i class="fas fa-chevron-down transition-transform"></i>
+                            </button>
+                            <div class="faq-answer mt-2 text-gray-600 dark:text-gray-400 text-sm">
+                                Yes, I'm available for freelance projects through Upwork and direct contracts.
+                            </div>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+                            <button class="flex justify-between items-center w-full text-left font-semibold" onclick="toggleFaq(this)">
+                                <span>Can I collaborate with you?</span>
+                                <i class="fas fa-chevron-down transition-transform"></i>
+                            </button>
+                            <div class="faq-answer mt-2 text-gray-600 dark:text-gray-400 text-sm">
+                                Absolutely! I'm always open to interesting collaborations and partnerships.
+                            </div>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+                            <button class="flex justify-between items-center w-full text-left font-semibold" onclick="toggleFaq(this)">
+                                <span>What is your experience in AI development?</span>
+                                <i class="fas fa-chevron-down transition-transform"></i>
+                            </button>
+                            <div class="faq-answer mt-2 text-gray-600 dark:text-gray-400 text-sm">
+                                I have experience with TensorFlow, PyTorch, OpenAI API, and have completed several AI/ML courses including Google Cloud AI.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-8 border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors"><i class="fab fa-github"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">© Sandro Katamadze | All Rights Reserved</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Scroll Top Button -->
+<button onclick="scrollToTop()" class="scroll-top fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform z-50">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+    // Translations
+    const translations = {
+        ka: {
+            nav_home: "მთავარი",
+            nav_about: "ჩემ შესახებ",
+            nav_education: "განათლება",
+            nav_experience: "გამოცდილება",
+            nav_services: "სერვისები",
+            nav_cert: "სერთიფიკატები",
+            nav_projects: "პროექტები",
+            nav_skills: "უნარები",
+            nav_blog: "ბლოგი",
+            nav_contact: "კონტაქტი",
+            hero_available: "მზად ვარ პროექტებისთვის",
+            hero_hi: "გამარჯობა, მე ვარ",
+            hero_desc: "ვაპროგრამებ ვებსაიტებს, მობილურ აპლიკაციებს და ჩეთბოტებს — სწრაფად, ეფექტურად და ხელმისაწვდომ ფასად.",
+            btn_works: "ნამუშევრები",
+            btn_contact: "დამიკავშირდით",
+            try_mobile: "მობილური ვერსია",
+            download_cv: "CV ჩამოტვირთვა",
+            watch_video: "ვიდეო რეზიუმე",
+            visitors: "ვიზიტორი",
+            projects_count: "პროექტი",
+            about_title: "ჩემ შესახებ",
+            current: "მიმდინარე",
+            completed: "დასრულებული",
+            edu_title: "განათლება",
+            present: "ამჟამად",
+            exp_title: "სამუშაო გამოცდილება",
+            services_title: "ჩვენი სერვისები",
+            service_mobile: "მობილური დეველოპმენტი",
+            service_frontend: "ფრონტენდ დეველოპმენტი",
+            service_backend: "ბექენდ დეველოპმენტი",
+            service_chatbot: "ჩეთბოტის დეველოპმენტი",
+            cert_title: "სერთიფიკატები",
+            projects_title: "ჩემი პროექტები",
+            visit_website: "საიტის ნახვა",
+            download_app: "აპლიკაციის ჩამოტვირთვა",
+            view_website: "საიტის ნახვა",
+            download: "ჩამოტვირთვა",
+        },
+        en: {
+            nav_home: "Home",
+            nav_about: "About Me",
+            nav_education: "Education",
+            nav_experience: "Working Experience",
+            nav_services: "Services",
+            nav_cert: "Certifications",
+            nav_projects: "My Projects",
+            nav_skills: "Skills",
+            nav_blog: "Blog",
+            nav_contact: "Contact",
+            hero_available: "Available for projects",
+            hero_hi: "Hi, It's",
+            hero_desc: "I design and develop websites, mobile apps, and chatbots — quickly, efficiently, and at affordable rates.",
+            btn_works: "My Works",
+            btn_contact: "Contact Me",
+            try_mobile: "Try mobile version",
+            download_cv: "Download Resume",
+            watch_video: "Watch Resume Video",
+            visitors: "Visitors",
+            projects_count: "Projects",
+            about_title: "About Me",
+            current: "Current",
+            completed: "Completed",
+            edu_title: "Education",
+            present: "Present",
+            exp_title: "Working Experience",
+            services_title: "Our Services",
+            service_mobile: "Mobile Development",
+            service_frontend: "Frontend Development",
+            service_backend: "Backend Development",
+            service_chatbot: "Chatbot Development",
+            cert_title: "Certifications",
+            projects_title: "My Projects",
+            visit_website: "Visit Website",
+            download_app: "Download App",
+            view_website: "View Website",
+            download: "Download",
+        }
+    };
+
+    let currentLang = 'ka';
+
+    function changeLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('language', lang);
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.getElementById(`btn-${lang}`).classList.add('active');
+
+        document.querySelectorAll('[data-i18n]').forEach(element => {
+            const key = element.getAttribute('data-i18n');
+            if (translations[lang][key]) {
+                element.textContent = translations[lang][key];
+            }
+        });
+
+        document.documentElement.lang = lang;
+    }
+
+    // Initialize
+    AOS.init({
+        duration: 800,
+        once: true
+    });
+
+    // Typed.js
+    new Typed('#typed-text', {
+        strings: ['Fullstack Developer', 'Mobile Developer', 'AI Enthusiast', 'Robotics Engineer'],
+        typeSpeed: 50,
+        backSpeed: 30,
+        backDelay: 2000,
+        loop: true
+    });
+
+    // Counter animation
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const increment = target / 100;
+        const updateCounter = () => {
+            const c = +counter.innerText;
+            if (c < target) {
+                counter.innerText = Math.ceil(c + increment);
+                setTimeout(updateCounter, 20);
+            } else {
+                counter.innerText = target;
+            }
+        };
+        updateCounter();
+    });
+
+    // Dark Mode
+    function toggleDark() {
+        document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+    }
+
+    // Mobile Menu
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+    }
+
+    // FAQ Toggle
+    function toggleFaq(btn) {
+        const answer = btn.nextElementSibling;
+        const icon = btn.querySelector('i');
+        answer.classList.toggle('open');
+        icon.style.transform = answer.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0)';
+    }
+
+    // Scroll Top
+    window.addEventListener('scroll', () => {
+        const scrollBtn = document.querySelector('.scroll-top');
+        if (window.pageYOffset > 300) {
+            scrollBtn.classList.add('visible');
+        } else {
+            scrollBtn.classList.remove('visible');
+        }
+    });
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Load saved language
+    const savedLang = localStorage.getItem('language') || 'ka';
+    changeLanguage(savedLang);
+</script>
+</body>
+</html>
