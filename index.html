@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="GqVybDmc2QBQLffQZnuXLpE9K1rfwLdvghNGYmaSPuM"/>
-    <meta name="description" content="სანდრო ქათამაძის ოფიციალური პორტფოლიო — ვებ დეველოპერი, დიზაინერი და პროგრამისტი." data-i18n-attr="content" data-i18n="meta_description">
-    <meta name="keywords" content="სანდრო ქათამაძე, Sandro Qatamadze, ვებ დეველოპერი, პორტფოლიო, პროგრამისტი, დეველოპერი, დიზაინერი">
+    <meta name="description" content="სანდრო ქათამაძის ოფიციალური პორტფოლიო — ვებ დეველოპერი, დიზაინერი და პროგრამისტი.">
+    <meta name="keywords" content="სანდრო ქათამაძე, Sandro Qatamadze, ვებ დეველოპერი, პორტფოლიო, პროგრამისტი, დეველოპერი, დიზაინერი, flutter, python">
     <meta name="author" content="სანდრო ქათამაძე">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="სანდრო ქათამაძე - პორტფოლიო" data-i18n-attr="content" data-i18n="og_title">
-    <meta property="og:description" content="სანდრო ქათამაძის ოფიციალური პორტფოლიო — ვებ დეველოპერი, დიზაინერი და პროგრამისტი." data-i18n-attr="content" data-i18n="og_description">
+    <meta property="og:title" content="სანდრო ქათამაძე - პორტფოლიო">
+    <meta property="og:description" content="სანდრო ქათამაძის ოფიციალური პორტფოლიო — ვებ დეველოპერი, დიზაინერი და პროგრამისტი.">
     <meta property="og:image" content="https://sandroqatamadze.onrender.com/images/logo.webp">
     <meta property="og:url" content="https://sandroqatamadze.onrender.com/">
     <meta property="og:type" content="website">
@@ -23,20 +23,25 @@
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/6.6.6/css/flag-icons.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
         :root {
             --main-color: #00ff88;
             --second-bg-color: #1a1a1a;
-            --bg-color: #121212;
+            --bg-color: #0a0a0a;
             --text-color: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --glass: rgba(255, 255, 255, 0.08);
         }
 
         .light-mode {
             --bg-color: #f5f5f5;
             --text-color: #121212;
             --second-bg-color: #e0e0e0;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --glass: rgba(255, 255, 255, 0.9);
         }
 
         * {
@@ -51,6 +56,19 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--main-color);
+            border-radius: 5px;
         }
 
         .gradient-text {
@@ -60,10 +78,72 @@
         }
 
         .neon-border {
-            box-shadow: 0 0 10px var(--main-color);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
             border: 2px solid var(--main-color);
         }
 
+        /* Glassmorphism */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--main-color);
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.2);
+        }
+
+        /* Timeline */
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 30px;
+            border-left: 2px solid var(--main-color);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--main-color);
+            border: 3px solid var(--bg-color);
+            box-shadow: 0 0 10px var(--main-color);
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .timeline-date {
+            color: var(--main-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Skills Tags */
         .skill-tag {
             display: inline-flex;
             align-items: center;
@@ -75,6 +155,7 @@
             border-radius: 25px;
             font-size: 0.9rem;
             transition: all 0.3s;
+            cursor: pointer;
         }
 
         .skill-tag:hover {
@@ -83,1091 +164,1314 @@
             transform: translateY(-2px);
         }
 
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
+        /* Certificate Gallery */
+        .cert-card {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
         }
 
-        .faq-item.active .faq-answer {
-            max-height: 200px;
+        .cert-image {
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
         }
 
-        .faq-item.active .arrow {
-            transform: rotate(180deg);
+        .cert-card:hover .cert-image {
+            transform: scale(1.05);
         }
 
-        .no-scrollbar::-webkit-scrollbar {
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--main-color);
+            background: transparent;
+            color: var(--text-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--main-color);
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal {
             display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            padding: 20px;
+            overflow-y: auto;
         }
 
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90vh;
+            position: relative;
+        }
+
+        .modal-img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(0,255,136,0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--main-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Particle canvas */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Search Input */
+        .search-input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 20px;
+            border-radius: 30px;
+            color: var(--text-color);
+            width: 100%;
+            max-width: 400px;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--main-color);
+            box-shadow: 0 0 20px rgba(0,255,136,0.2);
         }
 
         .lang-btn {
             transition: all 0.3s;
         }
-
         .lang-btn.active {
             background-color: var(--main-color);
             color: #000;
+        }
+
+        /* Project Cards */
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,255,136,0.2);
+        }
+
+        .project-image {
+            height: 220px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-links {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            transition: bottom 0.3s;
+        }
+
+        .project-card:hover .project-links {
+            bottom: 0;
+        }
+
+        .tech-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            background: rgba(0,255,136,0.1);
+            border: 1px solid rgba(0,255,136,0.3);
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: var(--main-color);
         }
     </style>
 </head>
 <body class="antialiased">
 
+<canvas id="particles-canvas"></canvas>
+
 <!-- Header -->
-<header class="fixed w-full top-0 z-50 bg-black/80 backdrop-blur-md border-b border-green-400/30">
+<header class="fixed w-full top-0 z-50 glass border-b border-green-400/20">
     <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-        <a href="#home" class="text-2xl font-bold">
-            სანდრო <span class="text-[#00ff88]">ქათამაძე</span>
+        <a href="#home" class="text-2xl font-bold hover:text-[#00ff88] transition-colors">
+            <span data-i18n="brand_name">სანდრო</span> <span class="text-[#00ff88]">ქათამაძე</span>
         </a>
 
         <div class="hidden lg:flex items-center gap-6">
-            <button id="theme-toggle" onclick="toggleTheme()" class="text-2xl" aria-label="Toggle theme">🌙</button>
+            <button id="theme-toggle" onclick="toggleTheme()" class="text-2xl hover:scale-110 transition-transform" aria-label="Toggle theme">🌙</button>
 
-            <div class="flex items-center bg-gray-800 rounded-full p-1">
+            <div class="flex items-center bg-black/20 rounded-full p-1 border border-white/10">
                 <button onclick="changeLanguage('ka')" id="btn-ka" class="lang-btn px-3 py-1 rounded-full text-sm font-medium active">KA</button>
                 <button onclick="changeLanguage('en')" id="btn-en" class="lang-btn px-3 py-1 rounded-full text-sm font-medium">EN</button>
             </div>
 
-            <nav class="flex gap-4 text-sm">
-                <a href="#home" class="hover:text-[#00ff88] transition-colors flex items-center gap-1" data-i18n="nav_home">
-                    <i class="fas fa-home"></i> <span>მთავარი</span>
+            <nav class="flex gap-6 text-sm font-medium">
+                <a href="#home" class="hover:text-[#00ff88] transition-colors flex items-center gap-2 group">
+                    <i class="fas fa-home group-hover:animate-bounce"></i> <span data-i18n="nav_home">მთავარი</span>
                 </a>
-                <a href="#about" class="hover:text-[#00ff88] transition-colors flex items-center gap-1" data-i18n="nav_about">
-                    <i class="fas fa-user"></i> <span>ჩემ შესახებ</span>
+                <a href="#about" class="hover:text-[#00ff88] transition-colors flex items-center gap-2 group">
+                    <i class="fas fa-user group-hover:animate-bounce"></i> <span data-i18n="nav_about">ჩემ შესახებ</span>
                 </a>
-                <a href="#education" class="hover:text-[#00ff88] transition-colors flex items-center gap-1" data-i18n="nav_education">
-                    <i class="fas fa-book"></i> <span>განათლება</span>
+                <a href="#education" class="hover:text-[#00ff88] transition-colors flex items-center gap-2 group">
+                    <i class="fas fa-graduation-cap group-hover:animate-bounce"></i> <span data-i18n="nav_education">განათლება</span>
                 </a>
-                <a href="#experience" class="hover:text-[#00ff88] transition-colors flex items-center gap-1" data-i18n="nav_experience">
-                    <i class="fas fa-building"></i> <span>გამოცდილება</span>
+                <a href="#experience" class="hover:text-[#00ff88] transition-colors flex items-center gap-2 group">
+                    <i class="fas fa-briefcase group-hover:animate-bounce"></i> <span data-i18n="nav_experience">გამოცდილება</span>
                 </a>
-                <a href="#services" class="hover:text-[#00ff88] transition-colors flex items-center gap-1" data-i18n="nav_services">
-                    <i class="fas fa-briefcase"></i> <span>სერვისები</span>
+                <a href="#certifications" class="hover:text-[#00ff88] transition-colors flex items-center gap-2 group">
+                    <i class="fas fa-award group-hover:animate-bounce"></i> <span data-i18n="nav_cert">სერთიფიკატები</span>
                 </a>
-                <a href="#certifications" class="hover:text-[#00ff88] transition-colors flex items-center gap-1" data-i18n="nav_cert">
-                    <i class="fas fa-award"></i> <span>სერთიფიკატები</span>
+                <a href="#projects" class="hover:text-[#00ff88] transition-colors flex items-center gap-2 group">
+                    <i class="fas fa-code group-hover:animate-bounce"></i> <span data-i18n="nav_projects">პროექტები</span>
                 </a>
-                <a href="#projects" class="hover:text-[#00ff88] transition-colors flex items-center gap-1" data-i18n="nav_projects">
-                    <i class="fas fa-code"></i> <span>პროექტები</span>
-                </a>
-                <a href="#skills" class="hover:text-[#00ff88] transition-colors flex items-center gap-1" data-i18n="nav_skills">
-                    <i class="fas fa-brain"></i> <span>უნარები</span>
-                </a>
-                <a href="#blog" class="hover:text-[#00ff88] transition-colors flex items-center gap-1" data-i18n="nav_blog">
-                    <i class="fas fa-newspaper"></i> <span>ბლოგი</span>
-                </a>
-                <a href="#contact" class="hover:text-[#00ff88] transition-colors flex items-center gap-1" data-i18n="nav_contact">
-                    <i class="fas fa-envelope"></i> <span>კონტაქტი</span>
+                <a href="#contact" class="hover:text-[#00ff88] transition-colors flex items-center gap-2 group">
+                    <i class="fas fa-envelope group-hover:animate-bounce"></i> <span data-i18n="nav_contact">კონტაქტი</span>
                 </a>
             </nav>
         </div>
 
-        <button onclick="toggleMobileMenu()" class="lg:hidden text-3xl">
+        <button onclick="toggleMobileMenu()" class="lg:hidden text-3xl hover:text-[#00ff88] transition-colors">
             <i class="fas fa-bars"></i>
         </button>
     </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-black/95 border-t border-gray-800">
-        <div class="flex justify-end p-4">
-            <button onclick="toggleMobileMenu()" class="text-2xl"><i class="fas fa-times"></i></button>
-        </div>
-        <nav class="flex flex-col px-4 pb-4 space-y-3">
-            <a href="#home" class="py-2 border-b border-gray-800" data-i18n="nav_home">მთავარი</a>
-            <a href="#about" class="py-2 border-b border-gray-800" data-i18n="nav_about">ჩემ შესახებ</a>
-            <a href="#education" class="py-2 border-b border-gray-800" data-i18n="nav_education">განათლება</a>
-            <a href="#experience" class="py-2 border-b border-gray-800" data-i18n="nav_experience">გამოცდილება</a>
-            <a href="#services" class="py-2 border-b border-gray-800" data-i18n="nav_services">სერვისები</a>
-            <a href="#certifications" class="py-2 border-b border-gray-800" data-i18n="nav_cert">სერთიფიკატები</a>
-            <a href="#projects" class="py-2 border-b border-gray-800" data-i18n="nav_projects">პროექტები</a>
-            <a href="#skills" class="py-2 border-b border-gray-800" data-i18n="nav_skills">უნარები</a>
-            <a href="#blog" class="py-2 border-b border-gray-800" data-i18n="nav_blog">ბლოგი</a>
-            <a href="#contact" class="py-2 border-b border-gray-800" data-i18n="nav_contact">კონტაქტი</a>
-
-            <div class="flex items-center gap-4 py-2">
-                <button onclick="changeLanguage('ka')" class="lang-btn px-4 py-2 rounded bg-gray-800" data-i18n="lang_ka">ქართული</button>
-                <button onclick="changeLanguage('en')" class="lang-btn px-4 py-2 rounded bg-gray-800" data-i18n="lang_en">English</button>
-            </div>
-            <button onclick="toggleTheme()" class="py-2 text-left" data-i18n="toggle_theme">თემის შეცვლა</button>
-        </nav>
-    </div>
 </header>
 
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed inset-0 z-40 bg-black/95 mobile-menu lg:hidden pt-20">
+    <div class="flex justify-end p-4 absolute top-0 right-0">
+        <button onclick="toggleMobileMenu()" class="text-3xl hover:text-[#00ff88]"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="flex flex-col px-8 py-8 space-y-6 text-xl">
+        <a href="#home" onclick="toggleMobileMenu()" class="py-2 border-b border-gray-800 hover:text-[#00ff88]" data-i18n="nav_home">მთავარი</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="py-2 border-b border-gray-800 hover:text-[#00ff88]" data-i18n="nav_about">ჩემ შესახებ</a>
+        <a href="#education" onclick="toggleMobileMenu()" class="py-2 border-b border-gray-800 hover:text-[#00ff88]" data-i18n="nav_education">განათლება</a>
+        <a href="#experience" onclick="toggleMobileMenu()" class="py-2 border-b border-gray-800 hover:text-[#00ff88]" data-i18n="nav_experience">გამოცდილება</a>
+        <a href="#certifications" onclick="toggleMobileMenu()" class="py-2 border-b border-gray-800 hover:text-[#00ff88]" data-i18n="nav_cert">სერთიფიკატები</a>
+        <a href="#projects" onclick="toggleMobileMenu()" class="py-2 border-b border-gray-800 hover:text-[#00ff88]" data-i18n="nav_projects">პროექტები</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="py-2 border-b border-gray-800 hover:text-[#00ff88]" data-i18n="nav_contact">კონტაქტი</a>
+    </nav>
+</div>
+
 <!-- Hero Section -->
-<section id="home" class="min-h-screen flex items-center justify-center pt-20 pb-10 px-4">
-    <div class="container mx-auto max-w-6xl">
+<section id="home" class="min-h-screen flex items-center justify-center pt-20 pb-10 px-4 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#00ff88]/10 to-transparent pointer-events-none"></div>
+
+    <div class="container mx-auto max-w-6xl relative z-10">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
-            <div class="space-y-6">
-                <h1 class="text-5xl lg:text-7xl font-bold">
-                    <span data-i18n="hero_hi">გამარჯობა, მე ვარ</span> <span class="gradient-text">სანდრო</span>
+            <div class="space-y-6" data-aos="fade-right">
+                <div class="inline-block px-4 py-2 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/30 text-[#00ff88] text-sm font-medium mb-2">
+                    <span data-i18n="hero_badge">Fullstack Development Student</span>
+                </div>
+
+                <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+                    <span data-i18n="hero_hi">გამარჯობა, მე ვარ</span><br>
+                    <span class="gradient-text">სანდრო ქათამაძე</span>
                 </h1>
-                <h3 class="text-2xl lg:text-3xl text-[#00ff88] font-semibold h-10" id="typing-text"></h3>
-                <p class="text-lg leading-relaxed opacity-90" data-i18n="hero_desc">
+
+                <h3 class="text-2xl lg:text-3xl text-[#00ff88] font-semibold h-12 flex items-center">
+                    <span id="typing-text"></span><span class="animate-pulse">|</span>
+                </h3>
+
+                <p class="text-lg leading-relaxed opacity-80 max-w-xl" data-i18n="hero_desc">
                     ვაპროგრამებ ვებსაიტებს, მობილურ აპლიკაციებს და ჩეთბოტებს — სწრაფად, ეფექტურად და ხელმისაწვდომ ფასად.
-                    📌 ჩემი მიზანია თქვენი იდეა რეალურ, მუშა პროდუქტად ვაქციო — მარტივად და სტილურად.
                 </p>
 
-                <div class="flex flex-wrap gap-4 text-2xl">
-                    <a href="https://www.facebook.com/profile.php?id=61556699115785" target="_blank" class="hover:text-[#00ff88] transition-transform hover:scale-110">
-                        <i class="fab fa-facebook"></i>
+                <div class="flex flex-wrap gap-4 text-xl">
+                    <a href="https://github.com/SANDRICKSON" target="_blank" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:bg-[#00ff88] hover:text-black transition-all hover:scale-110">
+                        <i class="fab fa-github"></i>
                     </a>
-                    <a href="https://x.com/Sandro228669" target="_blank" class="hover:text-[#00ff88] transition-transform hover:scale-110">
-                        <i class="fab fa-twitter"></i>
+                    <a href="https://www.linkedin.com/in/sandro-qatamadze-6b1a9433b" target="_blank" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:bg-[#00ff88] hover:text-black transition-all hover:scale-110">
+                        <i class="fab fa-linkedin-in"></i>
                     </a>
-                    <a href="https://www.instagram.com/s63674505/" target="_blank" class="hover:text-[#00ff88] transition-transform hover:scale-110">
-                        <i class="fab fa-instagram"></i>
+                    <a href="https://www.facebook.com/profile.php?id=61556699115785" target="_blank" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:bg-[#00ff88] hover:text-black transition-all hover:scale-110">
+                        <i class="fab fa-facebook-f"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/sandro-qatamadze-6b1a9433b" target="_blank" class="hover:text-[#00ff88] transition-transform hover:scale-110">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://www.upwork.com/freelancers/~01a8c3d8d21297a224" target="_blank" class="hover:text-[#00ff88] transition-transform hover:scale-110">
-                        <i class="fab fa-upwork"></i>
-                    </a>
-                    <a href="https://www.youtube.com/@SANDRO-QATAMADZE" target="_blank" class="hover:text-[#00ff88] transition-transform hover:scale-110">
+                    <a href="https://www.youtube.com/@SANDRO-QATAMADZE" target="_blank" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:bg-[#00ff88] hover:text-black transition-all hover:scale-110">
                         <i class="fab fa-youtube"></i>
                     </a>
-                    <a href="https://github.com/SANDRICKSON" target="_blank" class="hover:text-[#00ff88] transition-transform hover:scale-110">
-                        <i class="fab fa-github"></i>
+                    <a href="https://www.upwork.com/freelancers/~01a8c3d8d21297a224" target="_blank" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:bg-[#00ff88] hover:text-black transition-all hover:scale-110">
+                        <i class="fab fa-upwork"></i>
                     </a>
                 </div>
 
-                <div class="flex flex-wrap gap-4">
-                    <a href="https://drive.google.com/file/d/1-0LhcqoSn-3Y46Q6QD4gIPWNR_1qlNsz/view?usp=sharing" target="_blank" class="px-6 py-3 bg-[#00ff88] text-black font-bold rounded-full hover:shadow-[0_0_20px_rgba(0,255,136,0.5)] transition-all" data-i18n="try_mobile">სიმულატორის ჩამოტვირთვა</a>
-                    <a href="assets/Sandro%20Katamadze.pdf" download class="px-6 py-3 border border-[#00ff88] text-[#00ff88] rounded-full hover:bg-[#00ff88] hover:text-black transition-all flex items-center gap-2">
-                        <i class="fas fa-download"></i> <span data-i18n="download_cv">CV ჩამოტვირთვა</span>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#projects" class="px-8 py-4 bg-[#00ff88] text-black font-bold rounded-full hover:shadow-[0_0_30px_rgba(0,255,136,0.5)] transition-all hover:scale-105 flex items-center gap-2" data-i18n="view_work">
+                        ნამუშევრების ნახვა <i class="fas fa-arrow-right"></i>
                     </a>
-                    <a href="assets/Sandro%20Katamadze.mp4" target="_blank" class="px-6 py-3 border border-[#00ff88] text-[#00ff88] rounded-full hover:bg-[#00ff88] hover:text-black transition-all flex items-center gap-2">
-                        <i class="fas fa-video"></i> <span data-i18n="video_resume">ვიდეო რეზიუმე</span>
-                    </a>
-                    <a href="https://buymeacoffee.com/sandrokatamadze" target="_blank" class="px-6 py-3 border border-[#00ff88] text-[#00ff88] rounded-full hover:bg-[#00ff88] hover:text-black transition-all flex items-center gap-2">
-                        <i class="fas fa-coffee"></i> <span data-i18n="buy_coffee">Buy me a coffee ☕️</span>
+                    <a href="assets/Sandro%20Katamadze.pdf" download class="px-8 py-4 border border-[#00ff88] text-[#00ff88] rounded-full hover:bg-[#00ff88] hover:text-black transition-all flex items-center gap-2 group">
+                        <i class="fas fa-download group-hover:animate-bounce"></i> <span data-i18n="download_cv">CV ჩამოტვირთვა</span>
                     </a>
                 </div>
             </div>
 
-            <div class="relative flex justify-center">
-                <div class="w-64 h-64 lg:w-96 lg:h-96 rounded-full bg-gradient-to-br from-[#00ff88] to-purple-600 opacity-20 blur-3xl absolute"></div>
-                <img src="images/cropped_image.png" alt="სანდრო ქათამაძე" class="relative z-10 rounded-full w-64 h-64 lg:w-80 lg:h-80 object-cover border-4 border-[#00ff88] shadow-[0_0_30px_rgba(0,255,136,0.5)]">
+            <div class="relative flex justify-center" data-aos="fade-left">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#00ff88] to-purple-600 opacity-20 blur-3xl rounded-full animate-pulse"></div>
+                <img src="images/cropped_image.png" alt="სანდრო ქათამაძე" class="relative z-10 rounded-full w-64 h-64 lg:w-96 lg:h-96 object-cover border-4 border-[#00ff88] shadow-[0_0_50px_rgba(0,255,136,0.4)] hover:scale-105 transition-transform duration-500">
+
+                <div class="absolute top-10 -left-4 glass px-4 py-2 rounded-full text-sm animate-bounce" style="animation-delay: 0.5s;">
+                    <i class="fab fa-python text-[#00ff88]"></i> Python
+                </div>
+                <div class="absolute bottom-20 -right-4 glass px-4 py-2 rounded-full text-sm animate-bounce" style="animation-delay: 1s;">
+                    <i class="fab fa-flutter text-[#00ff88]"></i> Flutter
+                </div>
             </div>
         </div>
     </div>
 </section>
 
 <!-- About Section -->
-<section id="about" class="py-20 px-4">
-    <div class="container mx-auto max-w-4xl">
+<section id="about" class="py-20 px-4 relative">
+    <div class="container mx-auto max-w-4xl" data-aos="fade-up">
         <h2 class="text-4xl font-bold text-center mb-12" data-i18n="about_title">ჩემ <span class="text-[#00ff88]">შესახებ</span></h2>
-        <div class="bg-white/5 backdrop-blur rounded-2xl p-8 leading-relaxed space-y-4 text-lg">
+
+        <div class="glass rounded-3xl p-8 lg:p-12 leading-relaxed space-y-6 text-lg relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#00ff88] to-transparent"></div>
+
             <p data-i18n="about_p1">
                 გამარჯობა! მე ვარ სანდრო ქათამაძე — გულშემატკივარი Fullstack, მობილური და Arduino დეველოპერი, ასევე ნარატიული დიზაინერი.
             </p>
             <p data-i18n="about_p2">
-                ჩემი თავგადასავალი პროგრამირებაში დაიწყო 13 წლის ასაკში, როცა ცნობისმოყვარეობამ დამაფიქრებინა, როგორ იქმნებოდა ვებსაიტები და მობილური აპლიკაციები. ჩემი პირველი ნაბიჯები მარტივი ვებ-გვერდების შექმნა იყო HTML, CSS და JavaScript-ით.
+                ჩემი თავგადასავალი დაიწყო 13 წლის ასაკში, როცა HTML, CSS და JavaScript-ით ვსწავლობდი ვებსაიტების შექმნას.
             </p>
             <p data-i18n="about_p3">
-                სწორედ მაშინ შევუერთდი TBC ბანკს და Geolab-ს, სადაც განვახორციელე ექსპერტიზა მობილურ დეველოპმენტსა და ფრონტენდ ტექნოლოგიებში. შემდეგ, Explorium-ში შევისწავლე ჩეთბოტების ტექნოლოგიები და ვქმნიდი მათ ჩემი ვებსაიტისთვის და AnimaChatbotics პლატფორმისთვის.
+                სწორედ მაშინ შევუერთდი TBC ბანკს და Geolab-ს, სადაც განვახორციელე ექსპერტიზა მობილურ დეველოპმენტსა და ფრონტენდ ტექნოლოგიებში.
             </p>
-            <p data-i18n="about_p4">
-                ამჟამად ვსწავლობ ჭიათურის მრავალფუნქციურ ცენტრში, ვღრმავდები რობოტიქსა, IT ქსელებსა და AI-ში GENAIEDU პროექტის ფარგლებში. 2024 წელს მივიღე მონაწილეობა ევროპის რობოტიქსის ჩემპიონატში, ხოლო 2025 წელს — საერთაშორისო ჩემპიონატში ბარიში, იტალია.
-            </p>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+                <div class="text-center p-4 glass rounded-xl hover:border-[#00ff88] border border-transparent transition-all">
+                    <div class="text-3xl font-bold text-[#00ff88]">3+</div>
+                    <div class="text-sm opacity-80" data-i18n="years_exp">წელი გამოცდილება</div>
+                </div>
+                <div class="text-center p-4 glass rounded-xl hover:border-[#00ff88] border border-transparent transition-all">
+                    <div class="text-3xl font-bold text-[#00ff88]">19+</div>
+                    <div class="text-sm opacity-80" data-i18n="projects_count">პროექტი</div>
+                </div>
+                <div class="text-center p-4 glass rounded-xl hover:border-[#00ff88] border border-transparent transition-all">
+                    <div class="text-3xl font-bold text-[#00ff88]">32+</div>
+                    <div class="text-sm opacity-80" data-i18n="certs_count">სერთიფიკატი</div>
+                </div>
+                <div class="text-center p-4 glass rounded-xl hover:border-[#00ff88] border border-transparent transition-all">
+                    <div class="text-3xl font-bold text-[#00ff88]">15+</div>
+                    <div class="text-sm opacity-80" data-i18n="tech_count">ტექნოლოგია</div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- Education -->
+<!-- Education Section -->
 <section id="education" class="py-20 px-4 bg-black/30">
-    <div class="container mx-auto max-w-4xl">
-        <h2 class="text-4xl font-bold text-center mb-12" data-i18n="edu_title">განათლება</h2>
-        <div class="space-y-6">
-            <div class="relative pl-8 border-l-2 border-[#00ff88]">
-                <div class="absolute w-4 h-4 bg-[#00ff88] rounded-full -left-[9px] top-0"></div>
-                <h3 class="text-xl font-bold">Geolab Mobile Development (Dart, Flutter, App Inventor)</h3>
-                <span class="text-[#00ff88]">2024-2025</span>
-                <p class="mt-2 opacity-80" data-i18n="edu_geolab">მობილური აპლიკაციების დეველოპმენტი Dart-ისა და Flutter-ის ტექნოლოგიებით.</p>
-            </div>
+    <div class="container mx-auto max-w-5xl">
+        <h2 class="text-4xl font-bold text-center mb-12" data-ios="fade-up">
+            <span data-i18n="edu_title">განათლება</span> & <span class="text-[#00ff88]" data-i18n="edu_courses">კურსები</span>
+        </h2>
 
-            <div class="relative pl-8 border-l-2 border-[#00ff88]">
-                <div class="absolute w-4 h-4 bg-[#00ff88] rounded-full -left-[9px] top-0"></div>
-                <h3 class="text-xl font-bold">SkillWill Neo University - Backend Development</h3>
-                <span class="text-[#00ff88]">2024-</span>
-                <p class="mt-2 opacity-80" data-i18n="edu_skillwill">ბექენდ პროგრამირება, მონაცემთა ბაზებთან მუშაობა და სერვერის არქიტექტურა.</p>
-            </div>
-
-            <div class="relative pl-8 border-l-2 border-[#00ff88]">
-                <div class="absolute w-4 h-4 bg-[#00ff88] rounded-full -left-[9px] top-0"></div>
-                <h3 class="text-xl font-bold">Explorium Chatbot Development</h3>
-                <span class="text-[#00ff88]">2024-2025</span>
-                <p class="mt-2 opacity-80" data-i18n="edu_explorium">ჩეთბოტების დეველოპმენტი Python-ით, ვებ ინტეგრაცია და ნარატიული დიზაინი.</p>
-            </div>
-
-            <div class="relative pl-8 border-l-2 border-[#00ff88]">
-                <div class="absolute w-4 h-4 bg-[#00ff88] rounded-full -left-[9px] top-0"></div>
-                <h3 class="text-xl font-bold">TBC Techschool X Geolab</h3>
-                <span class="text-[#00ff88]">2025</span>
-                <p class="mt-2 opacity-80">Front End (HTML, CSS) & Back-End Development (Python)</p>
-            </div>
-
-            <div class="relative pl-8 border-l-2 border-[#00ff88]">
-                <div class="absolute w-4 h-4 bg-[#00ff88] rounded-full -left-[9px] top-0"></div>
-                <h3 class="text-xl font-bold">Chiatura Multifunctional Center</h3>
-                <span class="text-[#00ff88]">2024-</span>
-                <p class="mt-2 opacity-80" data-i18n="edu_chiatura">რობოტიქსი, IT ქსელები და მართვა, AI (GENAIEDU), ვებ დეველოპმენტი (Java, Python), Android (Kotlin)</p>
-            </div>
-
-            <div class="relative pl-8 border-l-2 border-[#00ff88]">
-                <div class="absolute w-4 h-4 bg-[#00ff88] rounded-full -left-[9px] top-0"></div>
-                <h3 class="text-xl font-bold">UniLab (ილიას უნივერსიტეტის საინფორმაციო უსაფრთხოების ლაბორატორია)</h3>
-                <span class="text-[#00ff88]">2025</span>
-                <p class="mt-2 opacity-80">ვებ დეველოპმენტი (Python), ფრონტენდი (HTML, CSS, JS), C++, სამეცნიერო Python</p>
-            </div>
-
-            <div class="relative pl-8 border-l-2 border-[#00ff88]">
-                <div class="absolute w-4 h-4 bg-[#00ff88] rounded-full -left-[9px] top-0"></div>
-                <h3 class="text-xl font-bold">Coursera - Google Cloud AI</h3>
-                <span class="text-[#00ff88]">2025-</span>
-                <p class="mt-2 opacity-80">AI და მანქანური სწავლება Google Cloud-ზე, Vertex AI</p>
-            </div>
-
-            <div class="relative pl-8 border-l-2 border-[#00ff88]">
-                <div class="absolute w-4 h-4 bg-[#00ff88] rounded-full -left-[9px] top-0"></div>
-                <h3 class="text-xl font-bold">საქართველოს AI ასოციაცია</h3>
-                <span class="text-[#00ff88]">2025-</span>
-                <p class="mt-2 opacity-80">Python, Pandas, ხაზოვანი ალგებრა, მანქანური სწავლების საფუძვლები</p>
-            </div>
+        <div class="timeline-container" id="education-container">
+            <!-- Education items will be dynamically inserted here -->
         </div>
     </div>
 </section>
 
-<!-- Experience -->
+<!-- Experience Section -->
 <section id="experience" class="py-20 px-4">
-    <div class="container mx-auto max-w-4xl">
+    <div class="container mx-auto max-w-5xl">
         <h2 class="text-4xl font-bold text-center mb-12" data-i18n="exp_title">სამუშაო <span class="text-[#00ff88]">გამოცდილება</span></h2>
 
-        <div class="space-y-8">
-            <div class="bg-white/5 p-6 rounded-xl border-l-4 border-[#00ff88]">
-                <div class="flex justify-between items-start flex-wrap gap-2">
-                    <h3 class="text-2xl font-bold">Flutter Developer @ Komokie</h3>
-                    <span class="text-[#00ff88] text-sm">2025 – დღემდე | საქართველო, ჰიბრიდული</span>
-                </div>
-                <ul class="mt-4 space-y-2 list-disc list-inside opacity-90">
-                    <li data-i18n="exp_flutter_1">Flutter-ის გამოყენებით კროს-პლატფორმული აპების დეველოპმენტი</li>
-                    <li data-i18n="exp_flutter_2">Firebase-ის ინტეგრაცია (Auth, Firestore, Notifications)</li>
-                    <li data-i18n="exp_flutter_3">რესპონსიული UI-ის შექმნა ანიმაციებით</li>
-                    <li data-i18n="exp_flutter_4">Cubit / Bloc-თან მუშაობა</li>
-                </ul>
-                <div class="flex gap-3 mt-4 text-2xl">
-                    <i class="devicon-flutter-plain colored" title="Flutter"></i>
-                    <i class="devicon-dart-plain colored" title="Dart"></i>
-                    <i class="devicon-firebase-plain colored" title="Firebase"></i>
-                    <i class="devicon-git-plain colored" title="Git"></i>
-                    <i class="devicon-figma-plain colored" title="Figma"></i>
-                    <i class="devicon-androidstudio-plain colored" title="Android Studio"></i>
-                </div>
-            </div>
+        <div class="space-y-6" id="experience-container">
+            <!-- Experience items will be dynamically inserted here -->
         </div>
     </div>
 </section>
 
-<!-- Services -->
-<section id="services" class="py-20 px-4 bg-black/30">
-    <div class="container mx-auto max-w-6xl">
-        <h2 class="text-4xl font-bold text-center mb-12" data-i18n="services_title">ჩემი <span class="text-[#00ff88]">სერვისები</span></h2>
+<!-- Certifications Section -->
+<section id="certifications" class="py-20 px-4 bg-black/30 relative overflow-hidden">
+    <div class="container mx-auto max-w-7xl relative z-10">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-4xl font-bold mb-4" data-i18n="cert_title">სერთიფიკატები <span class="text-[#00ff88]">& სერთიფიკატები</span></h2>
+            <p class="text-lg opacity-80 max-w-2xl mx-auto" data-i18n="cert_subtitle">
+                მუდმივი სწავლება და პროფესიული განვითარება. აირჩიეთ კატეგორია ან მოძებნეთ კონკრეტული სერთიფიკატი.
+            </p>
+        </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-white/5 p-8 rounded-2xl text-center hover:bg-white/10 transition-all hover:scale-105">
-                <i class="fas fa-mobile-alt text-4xl text-[#00ff88] mb-4"></i>
-                <h3 class="text-xl font-bold mb-2" data-i18n="service_mobile">მობილური დეველოპმენტი</h3>
-                <p class="opacity-80 text-sm" data-i18n="service_mobile_desc">ინოვაციური მობილური აპლიკაციების დიზაინი და დეველოპმენტი.</p>
+        <div class="glass rounded-2xl p-6 mb-8 flex flex-wrap justify-center gap-8" data-aos="fade-down">
+            <div class="text-center">
+                <div class="text-2xl font-bold text-[#00ff88]" id="total-certs">32</div>
+                <div class="text-sm opacity-80" data-i18n="total_certs">სულ</div>
+            </div>
+            <div class="text-center">
+                <div class="text-2xl font-bold text-[#00ff88]">10+</div>
+                <div class="text-sm opacity-80" data-i18n="org_count">ორგანიზაცია</div>
+            </div>
+            <div class="text-center">
+                <div class="text-2xl font-bold text-[#00ff88]">2024-2026</div>
+                <div class="text-sm opacity-80" data-i18n="period">პერიოდი</div>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row justify-between items-center gap-4 mb-8" data-aos="fade-up">
+            <div class="flex flex-wrap gap-2 justify-center">
+                <button class="filter-btn active" onclick="filterCerts('all')" data-i18n="filter_all">ყველა</button>
+                <button class="filter-btn" onclick="filterCerts('web')" data-i18n="filter_web">ვებ დეველოპმენტი</button>
+                <button class="filter-btn" onclick="filterCerts('mobile')" data-i18n="filter_mobile">მობილური</button>
+                <button class="filter-btn" onclick="filterCerts('ai')" data-i18n="filter_ai">AI & ML</button>
+                <button class="filter-btn" onclick="filterCerts('backend')" data-i18n="filter_backend">Backend</button>
+                <button class="filter-btn" onclick="filterCerts('other')" data-i18n="filter_other">სხვა</button>
             </div>
 
-            <div class="bg-white/5 p-8 rounded-2xl text-center hover:bg-white/10 transition-all hover:scale-105">
-                <i class="fas fa-code text-4xl text-[#00ff88] mb-4"></i>
-                <h3 class="text-xl font-bold mb-2" data-i18n="service_frontend">ფრონტენდ დეველოპმენტი</h3>
-                <p class="opacity-80 text-sm" data-i18n="service_frontend_desc">ხედვითად მიმზიდველი და მოსახერხებელი ვებსაიტების აწყობა.</p>
+            <div class="relative w-full lg:w-auto">
+                <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="text" id="cert-search" class="search-input pl-12" placeholder="მოძებნეთ სერთიფიკატი..." data-i18n-placeholder="search_placeholder" onkeyup="searchCerts()">
             </div>
+        </div>
 
-            <div class="bg-white/5 p-8 rounded-2xl text-center hover:bg-white/10 transition-all hover:scale-105">
-                <i class="fas fa-server text-4xl text-[#00ff88] mb-4"></i>
-                <h3 class="text-xl font-bold mb-2" data-i18n="service_backend">ბექენდ დეველოპმენტი</h3>
-                <p class="opacity-80 text-sm" data-i18n="service_backend_desc">მძლავრი სერვერული გადაწყვეტილებების და API-ების შექმნა.</p>
-            </div>
-
-            <div class="bg-white/5 p-8 rounded-2xl text-center hover:bg-white/10 transition-all hover:scale-105">
-                <i class="fas fa-robot text-4xl text-[#00ff88] mb-4"></i>
-                <h3 class="text-xl font-bold mb-2" data-i18n="service_chatbot">ჩეთბოტის დეველოპმენტი</h3>
-                <p class="opacity-80 text-sm" data-i18n="service_chatbot_desc">ინტელექტუალური AI ჩეთბოტების შექმნა.</p>
-            </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="cert-grid">
+            <!-- Generated dynamically via JS -->
         </div>
     </div>
 </section>
 
-<!-- Certifications -->
-<section id="certifications" class="py-20 px-4">
-    <div class="container mx-auto max-w-6xl">
-        <h2 class="text-4xl font-bold text-center mb-12" data-i18n="cert_title">სერთიფიკატები</h2>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
-            <div class="bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                <i class="fas fa-certificate text-[#00ff88]"></i>
-                <span data-i18n="cert_1">Masterclass: სრულიად დინამიური Pac-Man თამაში (JavaScript)</span>
-            </div>
-            <div class="bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                <i class="fas fa-certificate text-[#00ff88]"></i>
-                <span>TBC TechSchool X Geolab მობილური დეველოპმენტი</span>
-            </div>
-            <div class="bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                <i class="fas fa-certificate text-[#00ff88]"></i>
-                <span>TBC TechSchool X Geolab Front-End (HTML, CSS)</span>
-            </div>
-            <div class="bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                <i class="fas fa-certificate text-[#00ff88]"></i>
-                <span>TBC TechSchool X Geolab Back-End (Python)</span>
-            </div>
-            <div class="bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                <i class="fas fa-certificate text-[#00ff88]"></i>
-                <span data-i18n="cert_5">სამოქალაქო განათლების ჰაკათონი</span>
-            </div>
-            <div class="bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                <i class="fas fa-certificate text-[#00ff88]"></i>
-                <span data-i18n="cert_6">Java კურსი</span>
-            </div>
-            <div class="bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                <i class="fas fa-certificate text-[#00ff88]"></i>
-                <span data-i18n="cert_7">C++ საფუძვლები</span>
-            </div>
-            <div class="bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                <i class="fas fa-certificate text-[#00ff88]"></i>
-                <span>GENAIEdu კურსი (AI)</span>
-            </div>
-            <div class="bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                <i class="fas fa-certificate text-[#00ff88]"></i>
-                <span>Google Cloud AI & Machine Learning</span>
-            </div>
-            <div class="bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                <i class="fas fa-certificate text-[#00ff88]"></i>
-                <span>DeepLearning - Generative AI For Everyone</span>
-            </div>
-            <div class="bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                <i class="fas fa-certificate text-[#00ff88]"></i>
-                <span>META - Django Web Framework</span>
-            </div>
-            <div class="bg-white/5 p-4 rounded-lg flex items-center gap-3">
-                <i class="fas fa-certificate text-[#00ff88]"></i>
-                <span>Edureka - პროგრამირება Go-ზე (Golang)</span>
-            </div>
+<!-- Modal for Certificate View -->
+<div id="cert-modal" class="modal" onclick="closeCertModal(event)">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeCertModal()">&times;</span>
+        <img id="modal-img" class="modal-img" src="" alt="Certificate">
+        <div class="text-center mt-4 text-white">
+            <h3 id="modal-title" class="text-2xl font-bold text-[#00ff88] mb-2"></h3>
+            <p id="modal-issuer" class="opacity-80"></p>
+            <a id="modal-verify" href="#" target="_blank" class="inline-block mt-4 px-6 py-2 bg-[#00ff88] text-black rounded-full font-medium hover:scale-105 transition-transform">
+                <i class="fas fa-external-link-alt mr-2"></i> <span data-i18n="verify_cert">დაადასტურეთ</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Projects Section -->
+<section id="projects" class="py-20 px-4 bg-black/20">
+    <div class="container mx-auto max-w-7xl">
+        <h2 class="text-4xl font-bold text-center mb-4" data-i18n="projects_title">ჩემი <span class="text-[#00ff88]">პროექტები</span></h2>
+        <p class="text-center opacity-80 mb-12 max-w-2xl mx-auto" data-i18n="projects_subtitle">
+            რეალური პროექტები რეალური ტექნოლოგიებით. მობილური აპები, ვებსაიტები, AI ჩეთბოტები და სხვა.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-container">
+            <!-- Projects will be dynamically inserted here -->
         </div>
     </div>
 </section>
 
-<!-- Projects -->
-<section id="projects" class="py-20 px-4 bg-black/30">
-    <div class="container mx-auto max-w-6xl">
-        <h2 class="text-4xl font-bold text-center mb-12"><span class="text-[#00ff88]" data-i18n="projects_subtitle">ჩემი</span> <span data-i18n="projects_title">პროექტები</span></h2>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center">
-                    <i class="fas fa-book text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">ვეფხისტყაოსანი</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_vepkhi_desc">ვებსაიტი შოთა რუსთაველის ეპოსს მიძღვნილი, ადმინ პანელითა და ჩეთბოტით.</p>
-                    <a href="https://vepkhistyaosani.onrender.com/" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="visit_site">ვებსაიტის ნახვა →</a>
-                </div>
+<!-- Project Modal -->
+<div id="project-modal" class="modal" onclick="closeProjectModal(event)">
+    <div class="modal-content max-w-4xl w-full bg-[#1a1a1a] rounded-2xl p-6 border border-[#00ff88]/30">
+        <span class="close-modal" onclick="closeProjectModal()">&times;</span>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="rounded-xl overflow-hidden h-64 bg-gradient-to-br from-[#667eea] to-[#764ba2] flex items-center justify-center">
+                <i id="project-modal-icon" class="fas fa-code text-6xl text-white/50"></i>
             </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
-                    <i class="fas fa-mobile-alt text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_vepkhi_mobile">ვეფხისტყაოსანი (Mob)</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_vepkhi_mobile_desc">მობილური აპლიკაცია შოთა რუსთაველის პოემაზე.</p>
-                    <a href="https://drive.google.com/file/d/1-ZZ0HzJLyrsZJmhJ01o_LblqNhI-W-P3/view?usp=sharing" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="download_app">აპლიკაციის ჩამოტვირთვა →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
-                    <i class="fas fa-mountain text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_chiatura">ტურიზმის საიტი - ჭიათურა</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_chiatura_desc">საიტი ქალაქ ჭიათურის შესახებ, დასავლეთ საქართველო.</p>
-                    <a href="https://sandrickson.github.io/SANDROTRAVELINCHIATURA/FINAL%20PROJECT/index.html" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="visit_site">ვებსაიტის ნახვა →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center">
-                    <i class="fas fa-brain text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">Psychobot</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_psycho_desc">ფსიქოლოგიური ბოტი მენტალური ჯანმრთელობის მხარდაჭერისთვის.</p>
-                    <a href="https://psychobot-4mkv.onrender.com/" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="visit_site">ვებსაიტის ნახვა →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
-                    <i class="fas fa-landmark text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_civlab">CIVLAB მობილური აპლიკაცია</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_civlab_desc">სამოქალაქო განათლების ჰაკათონი 2024 - ორენოვანი სამოქალაქო განათლების აპლიკაცია.</p>
-                    <a href="https://drive.google.com/file/d/1cUeuNnM-a1v1oAuC2kAubmszUjUEnWT7/view?usp=sharing" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="download_app">აპლიკაციის ჩამოტვირთვა →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-                    <i class="fas fa-user-md text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_medea">მედეა - ქართული AI ფსიქოლოგი</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_medea_desc">ქართული ფსიქოლოგიური ბოტი AnimaChatbotics პლატფორმაზე.</p>
-                    <a href="https://www.animachatbotics.com/chatbot/Chat/4444" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="talk_with">მედეასთან საუბარი →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-teal-400 to-blue-500 flex items-center justify-center">
-                    <i class="fas fa-map-marked-alt text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_eka">ეკა - ქართული გიდის ბოტი</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_eka_desc">AI გიდი ჭიათურაში AnimaChatbotics პლატფორმაზე.</p>
-                    <a href="https://www.animachatbotics.com/chatbot/Chat/4449" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="talk_with">ეკასთან საუბარი →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-gray-500 to-gray-700 flex items-center justify-center">
-                    <i class="fas fa-file-pdf text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_pdf">სურათის კონ ვერტორი PDF-ში</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_pdf_desc">გადააქციეთ თქვენი სურათები PDF ფორმატში მარტივად.</p>
-                    <a href="https://imagepdfconverter.onrender.com/" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="convert">კონვერტაცია →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-green-400 to-cyan-500 flex items-center justify-center">
-                    <i class="fas fa-robot text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_chatbot">AI ჩეთბოტი - სენდრიკსონი</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_chatbot_desc">OpenAI API-ზე დაფუძნებული AI ჩეთბოტი.</p>
-                    <a href="https://sandricksonichatbot.onrender.com/" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="talk_with">ბოტთან საუბარი →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center">
-                    <i class="fas fa-image text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_ai_img">AI სურათების გენერატორი</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_ai_img_desc">გენერირებეთ სურათები Google AI Studio-ს მეშვეობით.</p>
-                    <a href="https://texttoimage-j8l0.onrender.com" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="start_create">შექმნის დაწყება →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-blue-300 to-blue-500 flex items-center justify-center">
-                    <i class="fas fa-cloud-sun text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_weather">ამინდის აპლიკაცია (Vue.js)</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_weather_desc">ნახეთ ამინდი ნებისმიერ ადგილას Vue.js-ით.</p>
-                    <a href="https://vue-weather-app-tsdx.onrender.com" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="view_weather">ამინდის ნახვა →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-red-400 to-pink-600 flex items-center justify-center">
-                    <i class="fas fa-gamepad text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_tictactoe">Tic Tac Toe (React)</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_tictactoe_desc">კლასიკური თამაში React-ით.</p>
-                    <a href="https://tictactoe-8g9g.onrender.com/" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="play_now">თამაში →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-indigo-600 to-purple-700 flex items-center justify-center">
-                    <i class="fas fa-users text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_social">სოციალური ქსელი (Django)</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_social_desc">სრულფასოვანი სოციალური მედია პლატფორმა.</p>
-                    <a href="https://social-site-using-django-by-sandricksoni.onrender.com" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="visit_site">ვებსაიტის ნახვა →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-gray-600 to-gray-800 flex items-center justify-center">
-                    <i class="fas fa-newspaper text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_news">სიახლეების აპლიკაცია (React.js)</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_news_desc">რეალური დროის სტატიები მუქი/ნათელი რეჟიმით.</p>
-                    <a href="https://newsapp-sxcu.onrender.com" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="visit_site">ვებსაიტის ნახვა →</a>
-                </div>
-            </div>
-
-            <div class="bg-white/5 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all">
-                <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
-                    <i class="fas fa-video text-6xl opacity-50"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2" data-i18n="proj_video">ვიდეო ზარი (Django & AgoraRTC)</h3>
-                    <p class="text-sm opacity-80 mb-4" data-i18n="proj_video_desc">რეალური დროის ვიდეო ჩატის აპლიკაცია.</p>
-                    <a href="https://video-call-site-4lfd.onrender.com" target="_blank" class="text-[#00ff88] hover:underline" data-i18n="visit_site">ვებსაიტის ნახვა →</a>
+            <div>
+                <h3 id="project-modal-title" class="text-2xl font-bold text-[#00ff88] mb-2"></h3>
+                <p id="project-modal-desc" class="opacity-80 mb-4"></p>
+                <div id="project-modal-techs" class="flex flex-wrap gap-2 mb-4"></div>
+                <div class="flex gap-3">
+                    <a id="project-modal-link" href="#" target="_blank" class="px-6 py-2 bg-[#00ff88] text-black rounded-full font-bold hover:scale-105 transition-transform">
+                        <i class="fas fa-external-link-alt mr-2"></i> ნახვა
+                    </a>
+                    <a id="project-modal-github" href="#" target="_blank" class="px-6 py-2 border border-[#00ff88] text-[#00ff88] rounded-full hover:bg-[#00ff88]/10 transition-colors">
+                        <i class="fab fa-github mr-2"></i> GitHub
+                    </a>
                 </div>
             </div>
         </div>
     </div>
-</section>
+</div>
 
-<!-- Skills -->
+<!-- Skills Section -->
 <section id="skills" class="py-20 px-4">
     <div class="container mx-auto max-w-6xl">
-        <h2 class="text-4xl font-bold text-center mb-12" data-i18n="skills_title">უნარები</h2>
+        <h2 class="text-4xl font-bold text-center mb-12" data-i18n="skills_title">უნარები & <span class="text-[#00ff88]">ტექნოლოგიები</span></h2>
 
-        <div class="space-y-8">
-            <div>
-                <h3 class="text-2xl font-bold mb-4 text-[#00ff88]" data-i18n="skills_langs">ენები (Languages)</h3>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass rounded-2xl p-6" data-aos="fade-up" data-aos-delay="0">
+                <h3 class="text-xl font-bold mb-4 text-[#00ff88] flex items-center gap-2">
+                    <i class="fas fa-code"></i> <span data-i18n="skills_langs">ენები</span>
+                </h3>
                 <div class="flex flex-wrap gap-2">
                     <span class="skill-tag"><i class="devicon-python-plain colored"></i> Python</span>
                     <span class="skill-tag"><i class="devicon-javascript-plain colored"></i> JavaScript</span>
-                    <span class="skill-tag"><i class="devicon-java-plain colored"></i> Java</span>
-                    <span class="skill-tag"><i class="devicon-typescript-plain colored"></i> TypeScript</span>
-                    <span class="skill-tag"><i class="devicon-html5-plain colored"></i> HTML</span>
-                    <span class="skill-tag"><i class="devicon-css3-plain colored"></i> CSS</span>
                     <span class="skill-tag"><i class="devicon-dart-plain colored"></i> Dart</span>
-                    <span class="skill-tag"><i class="devicon-android-plain colored"></i> Kotlin</span>
-                    <span class="skill-tag"><i class="devicon-csharp-plain colored"></i> C#</span>
+                    <span class="skill-tag"><i class="devicon-java-plain colored"></i> Java</span>
+                    <span class="skill-tag"><i class="devicon-kotlin-plain colored"></i> Kotlin</span>
                     <span class="skill-tag"><i class="devicon-go-original-wordmark colored"></i> Go</span>
                     <span class="skill-tag"><i class="devicon-cplusplus-plain colored"></i> C++</span>
+                    <span class="skill-tag"><i class="devicon-csharp-plain colored"></i> C#</span>
                 </div>
             </div>
 
-            <div>
-                <h3 class="text-2xl font-bold mb-4 text-[#00ff88]" data-i18n="skills_frameworks">ფრეიმვორქები და ხელსაწყოები</h3>
+            <div class="glass rounded-2xl p-6" data-aos="fade-up" data-aos-delay="100">
+                <h3 class="text-xl font-bold mb-4 text-[#00ff88] flex items-center gap-2">
+                    <i class="fas fa-layer-group"></i> <span data-i18n="skills_frameworks">ფრეიმვორქები</span>
+                </h3>
                 <div class="flex flex-wrap gap-2">
-                    <span class="skill-tag"><i class="devicon-flask-original colored"></i> Flask</span>
-                    <span class="skill-tag"><i class="devicon-django-plain colored"></i> Django</span>
-                    <span class="skill-tag"><i class="devicon-react-original colored"></i> React</span>
-                    <span class="skill-tag"><i class="devicon-vuejs-plain colored"></i> Vue JS</span>
                     <span class="skill-tag"><i class="devicon-flutter-plain colored"></i> Flutter</span>
-                    <span class="skill-tag"><i class="devicon-nodejs-plain colored"></i> Node.js</span>
+                    <span class="skill-tag"><i class="devicon-django-plain colored"></i> Django</span>
+                    <span class="skill-tag"><i class="devicon-flask-plain colored"></i> Flask</span>
+                    <span class="skill-tag"><i class="devicon-react-plain colored"></i> React</span>
+                    <span class="skill-tag"><i class="devicon-vuejs-plain colored"></i> Vue.js</span>
                     <span class="skill-tag"><i class="devicon-fastapi-plain colored"></i> FastAPI</span>
+                    <span class="skill-tag"><i class="fas fa-brain"></i> TensorFlow</span>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl p-6" data-aos="fade-up" data-aos-delay="200">
+                <h3 class="text-xl font-bold mb-4 text-[#00ff88] flex items-center gap-2">
+                    <i class="fas fa-tools"></i> <span data-i18n="skills_tools">ხელსაწყოები</span>
+                </h3>
+                <div class="flex flex-wrap gap-2">
                     <span class="skill-tag"><i class="devicon-firebase-plain colored"></i> Firebase</span>
                     <span class="skill-tag"><i class="devicon-docker-plain colored"></i> Docker</span>
                     <span class="skill-tag"><i class="devicon-git-plain colored"></i> Git</span>
-                    <span class="skill-tag"><i class="fas fa-brain"></i> TensorFlow</span>
+                    <span class="skill-tag"><i class="devicon-figma-plain colored"></i> Figma</span>
                     <span class="skill-tag"><i class="fas fa-robot"></i> OpenAI API</span>
-                </div>
-            </div>
-
-            <div>
-                <h3 class="text-2xl font-bold mb-4 text-[#00ff88]" data-i18n="skills_editors">რედაქტორები და IDE-ები</h3>
-                <div class="flex flex-wrap gap-2">
-                    <span class="skill-tag"><i class="devicon-vscode-plain colored"></i> VS Code</span>
-                    <span class="skill-tag"><i class="devicon-pycharm-plain colored"></i> PyCharm</span>
-                    <span class="skill-tag"><i class="devicon-webstorm-plain colored"></i> WebStorm</span>
-                    <span class="skill-tag"><i class="devicon-androidstudio-plain colored"></i> Android Studio</span>
-                    <span class="skill-tag"><i class="devicon-intellij-plain colored"></i> IntelliJ IDEA</span>
+                    <span class="skill-tag"><i class="devicon-postman-plain colored"></i> Postman</span>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Blog -->
-<section id="blog" class="py-20 px-4 bg-black/30">
-    <div class="container mx-auto max-w-6xl">
-        <h2 class="text-4xl font-bold text-center mb-12"><span data-i18n="blog_subtitle">ჩემი</span> <span class="text-[#00ff88]" data-i18n="blog_title">ბლოგი</span></h2>
-        <p class="text-center mb-8 opacity-80" data-i18n="blog_desc">წაიკითხეთ ჩემი უახლესი სტატიები ტექნოლოგიებისა და პროგრამირების შესახებ.</p>
+<!-- Contact Section -->
+<section id="contact" class="py-20 px-4 bg-black/30">
+    <div class="container mx-auto max-w-4xl">
+        <div class="glass rounded-3xl p-8 lg:p-12" data-aos="fade-up">
+            <h2 class="text-4xl font-bold text-center mb-8" data-i18n="contact_title"><span class="text-[#00ff88]">დამიკავშირდით</span></h2>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-white/5 p-6 rounded-xl hover:bg-white/10 transition-all">
-                <h3 class="font-bold mb-2" data-i18n="blog_1_title">გაეცანით ჭიათურას და Psychobot-ს</h3>
-                <p class="text-sm opacity-80 mb-4" data-i18n="blog_1_desc">მეტი ინფორმაცია ჩემი ვებ პროექტების შესახებ.</p>
-                <a href="https://generation.geolab.edu.ge/?p=1209" target="_blank" class="text-[#00ff88] text-sm hover:underline" data-i18n="read_more">მეტის წაკითხვა →</a>
-            </div>
-
-            <div class="bg-white/5 p-6 rounded-xl hover:bg-white/10 transition-all">
-                <h3 class="font-bold mb-2" data-i18n="blog_2_title">CivLab - სამოქალაქო განათლების აპლიკაცია</h3>
-                <p class="text-sm opacity-80 mb-4" data-i18n="blog_2_desc">სამოქალაქო განათლების პლატფორმა.</p>
-                <a href="https://civicstech.ge/project/36/1462" target="_blank" class="text-[#00ff88] text-sm hover:underline" data-i18n="read_more">მეტის წაკითხვა →</a>
-            </div>
-
-            <div class="bg-white/5 p-6 rounded-xl hover:bg-white/10 transition-all">
-                <h3 class="font-bold mb-2" data-i18n="blog_3_title">Storybook - ქართული საგანმანათლებლო აპლიკაცია</h3>
-                <p class="text-sm opacity-80 mb-4" data-i18n="blog_3_desc">ინსპირაციისთვის და სწავლისთვის.</p>
-                <a href="https://generation.geolab.edu.ge/?p=946" target="_blank" class="text-[#00ff88] text-sm hover:underline" data-i18n="read_more">მეტის წაკითხვა →</a>
-            </div>
-
-            <div class="bg-white/5 p-6 rounded-xl hover:bg-white/10 transition-all">
-                <h3 class="font-bold mb-2" data-i18n="blog_4_title">ვეფხისტყაოსანის ვებსაიტი</h3>
-                <p class="text-sm opacity-80 mb-4" data-i18n="blog_4_desc">შოთა რუსთაველის ეპოსს მიძღვნილი.</p>
-                <a href="https://generation.geolab.edu.ge/სანდრო-ქათამაძე-3/" target="_blank" class="text-[#00ff88] text-sm hover:underline" data-i18n="read_more">მეტის წაკითხვა →</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Contact -->
-<section id="contact" class="py-20 px-4">
-    <div class="container mx-auto max-w-2xl">
-        <h2 class="text-4xl font-bold text-center mb-12" data-i18n="contact_title"><span class="text-[#00ff88]">დამიკავშირდით</span></h2>
-
-        <form action="https://script.google.com/macros/s/AKfycbwMhUi6WsEHgkt9zgAM6AJUJK_x4bbW5IMxcn7gm6LlRV4lAN0HzOqRw4JoBGXXROlavw/exec" method="post" class="space-y-4">
-            <div class="grid md:grid-cols-2 gap-4">
-                <input type="text" name="Name" data-i18n-placeholder="placeholder_name" placeholder="სრული სახელი" required class="w-full p-4 bg-white/5 border border-gray-700 rounded-lg focus:border-[#00ff88] focus:outline-none transition-colors">
-                <input type="email" name="Email" data-i18n-placeholder="placeholder_email" placeholder="ელფოსტა" required class="w-full p-4 bg-white/5 border border-gray-700 rounded-lg focus:border-[#00ff88] focus:outline-none transition-colors">
-            </div>
-            <input type="tel" name="Phone" data-i18n-placeholder="placeholder_phone" placeholder="ტელეფონის ნომერი" class="w-full p-4 bg-white/5 border border-gray-700 rounded-lg focus:border-[#00ff88] focus:outline-none transition-colors">
-            <textarea name="Message" rows="5" data-i18n-placeholder="placeholder_message" placeholder="შეიყვანეთ თქვენი მესიჯი" required class="w-full p-4 bg-white/5 border border-gray-700 rounded-lg focus:border-[#00ff88] focus:outline-none transition-colors resize-none"></textarea>
-            <button type="submit" class="w-full p-4 bg-[#00ff88] text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(0,255,136,0.5)] transition-all" data-i18n="send_message">მესიჯის გაგზავნა</button>
-        </form>
-    </div>
-</section>
-
-<!-- Newsletter -->
-<section id="subscription" class="py-20 px-4 bg-black/30">
-    <div class="container mx-auto max-w-md text-center">
-        <h2 class="text-3xl font-bold mb-6" data-i18n="newsletter_title">გამოიწერეთ სიახლეები</h2>
-        <form action="https://formspree.io/f/xpwqewoj" method="POST" class="flex flex-col gap-4">
-            <input type="email" name="email" data-i18n-placeholder="placeholder_email_sub" placeholder="შეიყვანეთ თქვენი ელფოსტა" required class="w-full p-4 bg-white/5 border border-gray-700 rounded-lg focus:border-[#00ff88] focus:outline-none transition-colors">
-            <button type="submit" class="w-full p-4 bg-[#00ff88] text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(0,255,136,0.5)] transition-all" data-i18n="subscribe">გამოწერა</button>
-        </form>
-    </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" class="py-20 px-4">
-    <div class="container mx-auto max-w-3xl">
-        <h2 class="text-4xl font-bold text-center mb-12" data-i18n="faq_title">ხ.დ.კ.</h2>
-
-        <div class="space-y-4">
-            <div class="faq-item bg-white/5 rounded-lg">
-                <button class="faq-question w-full flex justify-between items-center p-6 text-left font-bold" onclick="toggleFaq(this.parentElement)">
-                    <span data-i18n="faq_1_q">რა ტექნოლოგიებთან მუშაობთ?</span>
-                    <span class="arrow transition-transform">▼</span>
-                </button>
-                <div class="faq-answer">
-                    <p class="px-6 pb-6 opacity-80" data-i18n="faq_1_a">ვსპეციალიზირდები Python-ში, Flask-ში, JavaScript-ში, React-ში, Dart-ში, Flutter-ში, AI-ში და რობოტიქსში. ყველა უნარი ნახეთ უნარების სექციაში.</p>
+            <form class="space-y-6" onsubmit="handleSubmit(event)">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" required class="w-full bg-white/5 border border-white/10 rounded-xl px-12 py-4 focus:border-[#00ff88] focus:outline-none transition-all" placeholder="სახელი" data-i18n-placeholder="form_name">
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-12 py-4 focus:border-[#00ff88] focus:outline-none transition-all" placeholder="ელფოსტა" data-i18n-placeholder="form_email">
+                    </div>
                 </div>
-            </div>
 
-            <div class="faq-item bg-white/5 rounded-lg">
-                <button class="faq-question w-full flex justify-between items-center p-6 text-left font-bold" onclick="toggleFaq(this.parentElement)">
-                    <span data-i18n="faq_2_q">იღებთ ფრილანს პროექტებს?</span>
-                    <span class="arrow transition-transform">▼</span>
-                </button>
-                <div class="faq-answer">
-                    <p class="px-6 pb-6 opacity-80" data-i18n="faq_2_a">დიახ! ხელმისაწვდომი ვარ ფრილანს პროექტებისთვის. დამიკავშირდით ელფოსტით ან LinkedIn-ით.</p>
+                <div class="relative">
+                    <i class="fas fa-comment absolute left-4 top-4 text-gray-400"></i>
+                    <textarea rows="5" required class="w-full bg-white/5 border border-white/10 rounded-xl px-12 py-4 focus:border-[#00ff88] focus:outline-none transition-all resize-none" placeholder="მესიჯი" data-i18n-placeholder="form_message"></textarea>
                 </div>
-            </div>
 
-            <div class="faq-item bg-white/5 rounded-lg">
-                <button class="faq-question w-full flex justify-between items-center p-6 text-left font-bold" onclick="toggleFaq(this.parentElement)">
-                    <span data-i18n="faq_3_q">შემიძლია თანამშრომლობა თქვენთან?</span>
-                    <span class="arrow transition-transform">▼</span>
+                <button type="submit" class="w-full bg-[#00ff88] text-black font-bold py-4 rounded-xl hover:shadow-[0_0_30px_rgba(0,255,136,0.4)] transition-all hover:scale-[1.02]" data-i18n="send_btn">
+                    გაგზავნა <i class="fas fa-paper-plane ml-2"></i>
                 </button>
-                <div class="faq-answer">
-                    <p class="px-6 pb-6 opacity-80" data-i18n="faq_3_a">რა თქმა უნდა! მიყვარს საინტერესო პროექტებზე თანამშრომლობა. ნუ მოგერიდებათ დამიკავშირდეთ.</p>
-                </div>
-            </div>
-
-            <div class="faq-item bg-white/5 rounded-lg">
-                <button class="faq-question w-full flex justify-between items-center p-6 text-left font-bold" onclick="toggleFaq(this.parentElement)">
-                    <span data-i18n="faq_4_q">რა გამოცდილება გაქვთ AI დეველოპმენტში?</span>
-                    <span class="arrow transition-transform">▼</span>
-                </button>
-                <div class="faq-answer">
-                    <p class="px-6 pb-6 opacity-80" data-i18n="faq_4_a">მაქვს გამოცდილება AI ჩეთბოტების დეველოპმენტში Python-ით, OpenAI API-ით და TensorFlow-ით.</p>
-                </div>
-            </div>
+            </form>
         </div>
     </div>
 </section>
 
 <!-- Footer -->
-<footer class="py-8 border-t border-gray-800">
+<footer class="py-8 border-t border-white/10 glass mt-20">
     <div class="container mx-auto px-4 text-center">
-        <div class="flex justify-center gap-6 mb-6 text-2xl">
-            <a href="https://sandroqatamadzegeo.onrender.com" class="hover:text-[#00ff88] transition-colors"><span class="fi fi-ge"></span></a>
-            <a href="https://www.facebook.com/profile.php?id=61556699115785" target="_blank" class="hover:text-[#00ff88] transition-colors"><i class="fab fa-facebook"></i></a>
-            <a href="https://x.com/Sandro228669" target="_blank" class="hover:text-[#00ff88] transition-colors"><i class="fab fa-twitter"></i></a>
-            <a href="https://www.instagram.com/s63674505/" target="_blank" class="hover:text-[#00ff88] transition-colors"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.linkedin.com/in/sandro-qatamadze-6b1a9433b" target="_blank" class="hover:text-[#00ff88] transition-colors"><i class="fab fa-linkedin"></i></a>
-            <a href="https://www.youtube.com/@SANDRO-QATAMADZE" target="_blank" class="hover:text-[#00ff88] transition-colors"><i class="fab fa-youtube"></i></a>
+        <div class="flex justify-center gap-6 mb-6">
+            <a href="https://github.com/SANDRICKSON" target="_blank" class="text-2xl hover:text-[#00ff88] transition-colors"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sandro-qatamadze-6b1a9433b" target="_blank" class="text-2xl hover:text-[#00ff88] transition-colors"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61556699115785" target="_blank" class="text-2xl hover:text-[#00ff88] transition-colors"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.youtube.com/@SANDRO-QATAMADZE" target="_blank" class="text-2xl hover:text-[#00ff88] transition-colors"><i class="fab fa-youtube"></i></a>
         </div>
-        <p class="opacity-60">&copy; <span data-i18n="footer_rights">სანდრო ქათამაძე | ყველა უფლება დაცულია</span></p>
+        <p class="opacity-60">&copy; 2024-2025 <span data-i18n="footer_rights">სანდრო ქათამაძე. ყველა უფლება დაცულია.</span></p>
     </div>
 </footer>
 
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-    // Translations
-    const translations = {
-        ka: {
-            // Meta
-            meta_description: "სანდრო ქათამაძის ოფიციალური პორტფოლიო — ვებ დეველოპერი, დიზაინერი და პროგრამისტი.",
-            og_title: "სანდრო ქათამაძე - პორტფოლიო",
-            og_description: "სანდრო ქათამაძის ოფიციალური პორტფოლიო — ვებ დეველოპერი, დიზაინერი და პროგრამისტი.",
+    // Initialize AOS
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+    });
 
-            // Nav
-            nav_home: "მთავარი",
-            nav_about: "ჩემ შესახებ",
-            nav_education: "განათლება",
-            nav_experience: "გამოცდილება",
-            nav_services: "სერვისები",
-            nav_cert: "სერთიფიკატები",
-            nav_projects: "პროექტები",
-            nav_skills: "უნარები",
-            nav_blog: "ბლოგი",
-            nav_contact: "კონტაქტი",
-            lang_ka: "ქართული",
-            lang_en: "English",
-            toggle_theme: "თემის შეცვლა",
+    // Particles Background
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
 
-            // Hero
-            hero_hi: "გამარჯობა, მე ვარ",
-            hero_desc: "ვაპროგრამებ ვებსაიტებს, მობილურ აპლიკაციებს და ჩეთბოტებს — სწრაფად, ეფექტურად და ხელმისაწვდომ ფასად. 📌 ჩემი მიზანია თქვენი იდეა რეალურ, მუშა პროდუქტად ვაქციო — მარტივად და სტილურად.",
-            try_mobile: "სიმულატორის ჩამოტვირთვა",
-            download_cv: "CV ჩამოტვირთვა",
-            video_resume: "ვიდეო რეზიუმე",
-            buy_coffee: "Buy me a coffee ☕️",
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
 
-            // About
-            about_title: "ჩემ შესახებ",
-            about_p1: "გამარჯობა! მე ვარ სანდრო ქათამაძე — გულშემატკივარი Fullstack, მობილური და Arduino დეველოპერი, ასევე ნარატიული დიზაინერი.",
-            about_p2: "ჩემი თავგადასავალი პროგრამირებაში დაიწყო 13 წლის ასაკში, როცა ცნობისმოყვარეობამ დამაფიქრებინა, როგორ იქმნებოდა ვებსაიტები და მობილური აპლიკაციები. ჩემი პირველი ნაბიჯები მარტივი ვებ-გვერდების შექმნა იყო HTML, CSS და JavaScript-ით.",
-            about_p3: "სწორედ მაშინ შევუერთდი TBC ბანკს და Geolab-ს, სადაც განვახორციელე ექსპერტიზა მობილურ დეველოპმენტსა და ფრონტენდ ტექნოლოგიებში. შემდეგ, Explorium-ში შევისწავლე ჩეთბოტების ტექნოლოგიები და ვქმნიდი მათ ჩემი ვებსაიტისთვის და AnimaChatbotics პლატფორმისთვის.",
-            about_p4: "ამჟამად ვსწავლობ ჭიათურის მრავალფუნქციურ ცენტრში, ვღრმავდები რობოტიქსა, IT ქსელებსა და AI-ში GENAIEDU პროექტის ფარგლებში. 2024 წელს მივიღე მონაწილეობა ევროპის რობოტიქსის ჩემპიონატში, ხოლო 2025 წელს — საერთაშორისო ჩემპიონატში ბარიში, იტალია.",
-
-            // Education
-            edu_title: "განათლება",
-            edu_geolab: "მობილური აპლიკაციების დეველოპმენტი Dart-ისა და Flutter-ის ტექნოლოგიებით.",
-            edu_skillwill: "ბექენდ პროგრამირება, მონაცემთა ბაზებთან მუშაობა და სერვერის არქიტექტურა.",
-            edu_explorium: "ჩეთბოტების დეველოპმენტი Python-ით, ვებ ინტეგრაცია და ნარატიული დიზაინი.",
-            edu_chiatura: "რობოტიქსი, IT ქსელები და მართვა, AI (GENAIEDU), ვებ დეველოპმენტი (Java, Python), Android (Kotlin).",
-
-            // Experience
-            exp_title: "სამუშაო გამოცდილება",
-            exp_flutter_1: "Flutter-ის გამოყენებით კროს-პლატფორმული აპების დეველოპმენტი",
-            exp_flutter_2: "Firebase-ის ინტეგრაცია (Auth, Firestore, Notifications)",
-            exp_flutter_3: "რესპონსიული UI-ის შექმნა ანიმაციებით",
-            exp_flutter_4: "Cubit / Bloc-თან მუშაობა",
-
-            // Services
-            services_title: "ჩემი სერვისები",
-            service_mobile: "მობილური დეველოპმენტი",
-            service_mobile_desc: "ინოვაციური მობილური აპლიკაციების დიზაინი და დეველოპმენტი.",
-            service_frontend: "ფრონტენდ დეველოპმენტი",
-            service_frontend_desc: "ხედვითად მიმზიდველი და მოსახერხებელი ვებსაიტების აწყობა.",
-            service_backend: "ბექენდ დეველოპმენტი",
-            service_backend_desc: "მძლავრი სერვერული გადაწყვეტილებების და API-ების შექმნა.",
-            service_chatbot: "ჩეთბოტის დეველოპმენტი",
-            service_chatbot_desc: "ინტელექტუალური AI ჩეთბოტების შექმნა.",
-
-            // Certs
-            cert_title: "სერთიფიკატები",
-            cert_1: "Masterclass: სრულიად დინამიური Pac-Man თამაში (JavaScript)",
-            cert_5: "სამოქალაქო განათლების ჰაკათონი",
-            cert_6: "Java კურსი",
-            cert_7: "C++ საფუძვლები",
-
-            // Projects
-            projects_title: "პროექტები",
-            projects_subtitle: "ჩემი",
-            visit_site: "ვებსაიტის ნახვა →",
-            download_app: "აპლიკაციის ჩამოტვირთვა →",
-            talk_with: "ბოტთან საუბარი →",
-            convert: "კონვერტაცია →",
-            start_create: "შექმნის დაწყება →",
-            view_weather: "ამინდის ნახვა →",
-            play_now: "თამაში →",
-
-            proj_vepkhi_desc: "ვებსაიტი შოთა რუსთაველის ეპოსს მიძღვნილი, ადმინ პანელითა და ჩეთბოტით.",
-            proj_vepkhi_mobile: "ვეფხისტყაოსანი (Mob)",
-            proj_vepkhi_mobile_desc: "მობილური აპლიკაცია შოთა რუსთაველის პოემაზე.",
-            proj_chiatura: "ტურიზმის საიტი - ჭიათურა",
-            proj_chiatura_desc: "საიტი ქალაქ ჭიათურის შესახებ, დასავლეთ საქართველო.",
-            proj_psycho_desc: "ფსიქოლოგიური ბოტი მენტალური ჯანმრთელობის მხარდაჭერისთვის.",
-            proj_civlab: "CIVLAB მობილური აპლიკაცია",
-            proj_civlab_desc: "სამოქალაქო განათლების ჰაკათონი 2024 - ორენოვანი სამოქალაქო განათლების აპლიკაცია.",
-            proj_medea: "მედეა - ქართული AI ფსიქოლოგი",
-            proj_medea_desc: "ქართული ფსიქოლოგიური ბოტი AnimaChatbotics პლატფორმაზე.",
-            proj_eka: "ეკა - ქართული გიდის ბოტი",
-            proj_eka_desc: "AI გიდი ჭიათურაში AnimaChatbotics პლატფორმაზე.",
-            proj_pdf: "სურათის კონვერტორი PDF-ში",
-            proj_pdf_desc: "გადააქციეთ თქვენი სურათები PDF ფორმატში მარტივად.",
-            proj_chatbot: "AI ჩეთბოტი - სენდრიკსონი",
-            proj_chatbot_desc: "OpenAI API-ზე დაფუძნებული AI ჩეთბოტი.",
-            proj_ai_img: "AI სურათების გენერატორი",
-            proj_ai_img_desc: "გენერირებეთ სურათები Google AI Studio-ს მეშვეობით.",
-            proj_weather: "ამინდის აპლიკაცია (Vue.js)",
-            proj_weather_desc: "ნახეთ ამინდი ნებისმიერ ადგილას Vue.js-ით.",
-            proj_tictactoe: "Tic Tac Toe (React)",
-            proj_tictactoe_desc: "კლასიკური თამაში React-ით.",
-            proj_social: "სოციალური ქსელი (Django)",
-            proj_social_desc: "სრულფასოვანი სოციალური მედია პლატფორმა.",
-            proj_news: "სიახლეების აპლიკაცია (React.js)",
-            proj_news_desc: "რეალური დროის სტატიები მუქი/ნათელი რეჟიმით.",
-            proj_video: "ვიდეო ზარი (Django & AgoraRTC)",
-            proj_video_desc: "რეალური დროის ვიდეო ჩატის აპლიკაცია.",
-
-            // Skills
-            skills_title: "უნარები",
-            skills_langs: "ენები (Languages)",
-            skills_frameworks: "ფრეიმვორქები და ხელსაწყოები",
-            skills_editors: "რედაქტორები და IDE-ები",
-
-            // Blog
-            blog_title: "ბლოგი",
-            blog_subtitle: "ჩემი",
-            blog_desc: "წაიკითხეთ ჩემი უახლესი სტატიები ტექნოლოგიებისა და პროგრამირების შესახებ.",
-            read_more: "მეტის წაკითხვა →",
-            blog_1_title: "გაეცანით ჭიათურას და Psychobot-ს",
-            blog_1_desc: "მეტი ინფორმაცია ჩემი ვებ პროექტების შესახებ.",
-            blog_2_title: "CivLab - სამოქალაქო განათლების აპლიკაცია",
-            blog_2_desc: "სამოქალაქო განათლების პლატფორმა.",
-            blog_3_title: "Storybook - ქართული საგანმანათლებლო აპლიკაცია",
-            blog_3_desc: "ინსპირაციისთვის და სწავლისთვის.",
-            blog_4_title: "ვეფხისტყაოსანის ვებსაიტი",
-            blog_4_desc: "შოთა რუსთაველის ეპოსს მიძღვნილი.",
-
-            // Contact
-            contact_title: "დამიკავშირდით",
-            send_message: "მესიჯის გაგზავნა",
-            placeholder_name: "სრული სახელი",
-            placeholder_email: "ელფოსტა",
-            placeholder_phone: "ტელეფონის ნომერი",
-            placeholder_message: "შეიყვანეთ თქვენი მესიჯი",
-
-            // Newsletter
-            newsletter_title: "გამოიწერეთ სიახლეები",
-            subscribe: "გამოწერა",
-            placeholder_email_sub: "შეიყვანეთ თქვენი ელფოსტა",
-
-            // FAQ
-            faq_title: "ხ.დ.კ.",
-            faq_1_q: "რა ტექნოლოგიებთან მუშაობთ?",
-            faq_1_a: "ვსპეციალიზირდები Python-ში, Flask-ში, JavaScript-ში, React-ში, Dart-ში, Flutter-ში, AI-ში და რობოტიქსში. ყველა უნარი ნახეთ უნარების სექციაში.",
-            faq_2_q: "იღებთ ფრილანს პროექტებს?",
-            faq_2_a: "დიახ! ხელმისაწვდომი ვარ ფრილანს პროექტებისთვის. დამიკავშირდით ელფოსტით ან LinkedIn-ით.",
-            faq_3_q: "შემიძლია თანამშრომლობა თქვენთან?",
-            faq_3_a: "რა თქმა უნდა! მიყვარს საინტერესო პროექტებზე თანამშრომლობა. ნუ მოგერიდებათ დამიკავშირდეთ.",
-            faq_4_q: "რა გამოცდილება გაქვთ AI დეველოპმენტში?",
-            faq_4_a: "მაქვს გამოცდილება AI ჩეთბოტების დეველოპმენტში Python-ით, OpenAI API-ით და TensorFlow-ით.",
-
-            // Footer
-            footer_rights: "სანდრო ქათამაძე | ყველა უფლება დაცულია"
-        },
-        en: {
-            // Meta
-            meta_description: "Official portfolio of Sandro Qatamadze — Web Developer, Designer, and Programmer.",
-            og_title: "Sandro Qatamadze - Portfolio",
-            og_description: "Official portfolio of Sandro Qatamadze — Web Developer, Designer, and Programmer.",
-
-            // Nav
-            nav_home: "Home",
-            nav_about: "About Me",
-            nav_education: "Education",
-            nav_experience: "Experience",
-            nav_services: "Services",
-            nav_cert: "Certifications",
-            nav_projects: "Projects",
-            nav_skills: "Skills",
-            nav_blog: "Blog",
-            nav_contact: "Contact",
-            lang_ka: "Georgian",
-            lang_en: "English",
-            toggle_theme: "Toggle Theme",
-
-            // Hero
-            hero_hi: "Hey there! I'm",
-            hero_desc: "I design and develop websites, mobile apps, and chatbots — quickly, efficiently, and at affordable rates. 📌 My goal is to turn your idea into a real, working solution — with simplicity and style.",
-            try_mobile: "Download Simulator",
-            download_cv: "Download CV",
-            video_resume: "Video Resume",
-            buy_coffee: "Buy me a coffee ☕️",
-
-            // About
-            about_title: "About Me",
-            about_p1: "Hey there! I'm Sandro Qatamadze—a passionate Fullstack, Mobile, and Arduino Developer, as well as a Narrative Designer.",
-            about_p2: "My adventure in programming began at the age of 13, when curiosity led me to wonder how websites and mobile apps were built. My first steps involved creating simple web pages using HTML, CSS, and JavaScript.",
-            about_p3: "That's when I joined TBC Bank and Geolab, where I honed my expertise in mobile development and frontend technologies. Later, I explored the world of chatbots at Explorium, developing them for my personal website and the AnimaChatbotics platform.",
-            about_p4: "Currently, I'm studying at the Chiatura Multifunctional Center, diving deep into robotics, IT networks, and AI through the GENAIEDU project. In 2024, I competed in the European Robotics Championship, and in 2025, I participated in the international championship in Bari, Italy.",
-
-            // Education
-            edu_title: "Education",
-            edu_geolab: "Mobile application development using Dart and Flutter technologies.",
-            edu_skillwill: "Backend programming, working with databases, and server architecture.",
-            edu_explorium: "Chatbot development using Python, focusing on web integration and narrative design.",
-            edu_chiatura: "Robotics, IT Networks & Management, AI (GENAIEDU), Web Development (Java, Python), Android (Kotlin).",
-
-            // Experience
-            exp_title: "Work Experience",
-            exp_flutter_1: "Developed cross-platform apps using Flutter",
-            exp_flutter_2: "Integrated Firebase (Auth, Firestore, Notifications)",
-            exp_flutter_3: "Created responsive UI with animations",
-            exp_flutter_4: "Working with Cubit / Bloc",
-
-            // Services
-            services_title: "My Services",
-            service_mobile: "Mobile Development",
-            service_mobile_desc: "Designing and developing innovative mobile applications.",
-            service_frontend: "Frontend Development",
-            service_frontend_desc: "Building visually stunning and user-friendly websites.",
-            service_backend: "Backend Development",
-            service_backend_desc: "Developing robust server-side solutions and APIs.",
-            service_chatbot: "Chatbot Development",
-            service_chatbot_desc: "Creating intelligent AI-powered chatbots.",
-
-            // Certs
-            cert_title: "Certifications",
-            cert_1: "Masterclass: Fully Dynamic Pac-Man Game (JavaScript)",
-            cert_5: "Civic Education Hackathon",
-            cert_6: "Java Course",
-            cert_7: "C++ Fundamentals",
-
-            // Projects
-            projects_title: "Projects",
-            projects_subtitle: "My",
-            visit_site: "View Website →",
-            download_app: "Download App →",
-            talk_with: "Talk with Bot →",
-            convert: "Convert →",
-            start_create: "Start Creating →",
-            view_weather: "View Weather →",
-            play_now: "Play Now →",
-
-            proj_vepkhi_desc: "Website dedicated to Shota Rustaveli's epic poem with admin panel and chatbot.",
-            proj_vepkhi_mobile: "Vepkhistyaosani Mobile",
-            proj_vepkhi_mobile_desc: "Mobile App about Shota Rustaveli's poem.",
-            proj_chiatura: "Tourism Website - Chiatura",
-            proj_chiatura_desc: "Website about city of Chiatura, West Georgia.",
-            proj_psycho_desc: "Psychological Bot for mental health support.",
-            proj_civlab: "CIVLAB Mobile App",
-            proj_civlab_desc: "Civic Education Hackathon 2024 - Bilingual civic education app.",
-            proj_medea: "Medea - Georgian AI Psychologist",
-            proj_medea_desc: "Georgian Psychological Bot on AnimaChatbotics platform.",
-            proj_eka: "Eka - Georgian Guide Bot",
-            proj_eka_desc: "AI Guide of Chiatura on AnimaChatbotics platform.",
-            proj_pdf: "Image Converter to PDF",
-            proj_pdf_desc: "Convert your images to PDF format easily.",
-            proj_chatbot: "AI Chatbot - Sandricksoni",
-            proj_chatbot_desc: "AI-driven chatbot using OpenAI API.",
-            proj_ai_img: "AI Image Generator",
-            proj_ai_img_desc: "Generate images with Google AI Studio.",
-            proj_weather: "Weather App (Vue.js)",
-            proj_weather_desc: "View weather anywhere with Vue.js.",
-            proj_tictactoe: "Tic Tac Toe (React)",
-            proj_tictactoe_desc: "Classic game built with React.",
-            proj_social: "Social Network (Django)",
-            proj_social_desc: "Full-featured social media platform.",
-            proj_news: "News App (React.js)",
-            proj_news_desc: "Real-time articles with dark/light mode.",
-            proj_video: "Video Calling (Django & AgoraRTC)",
-            proj_video_desc: "Real-time video chat application.",
-
-            // Skills
-            skills_title: "Skills",
-            skills_langs: "Languages",
-            skills_frameworks: "Frameworks & Tools",
-            skills_editors: "Editors & IDEs",
-
-            // Blog
-            blog_title: "Blog",
-            blog_subtitle: "My",
-            blog_desc: "Read my latest articles about technologies and programming.",
-            read_more: "Read More →",
-            blog_1_title: "Explore Chiatura & Psychobot",
-            blog_1_desc: "Learn more about my web projects.",
-            blog_2_title: "CivLab - Civic Education App",
-            blog_2_desc: "A civic education platform.",
-            blog_3_title: "Storybook - Georgian Educational App",
-            blog_3_desc: "Promoting storytelling and learning.",
-            blog_4_title: "Vepkhistyaosani Website",
-            blog_4_desc: "Dedicated to Shota Rustaveli's epic.",
-
-            // Contact
-            contact_title: "Contact Me",
-            send_message: "Send Message",
-            placeholder_name: "Full Name",
-            placeholder_email: "Email",
-            placeholder_phone: "Phone Number",
-            placeholder_message: "Enter your message",
-
-            // Newsletter
-            newsletter_title: "Subscribe to Newsletter",
-            subscribe: "Subscribe",
-            placeholder_email_sub: "Enter your email",
-
-            // FAQ
-            faq_title: "FAQ",
-            faq_1_q: "What technologies do you work with?",
-            faq_1_a: "I specialize in Python, Flask, JavaScript, React, Dart, Flutter, AI, and robotics. See all my skills in the Skills section.",
-            faq_2_q: "Do you take freelance projects?",
-            faq_2_a: "Yes! I am available for freelance projects. You can contact me via email or LinkedIn.",
-            faq_3_q: "Can I collaborate with you?",
-            faq_3_a: "Of course! I love collaborating on exciting projects. Feel free to reach out.",
-            faq_4_q: "What is your experience in AI development?",
-            faq_4_a: "I have experience in AI-powered chatbot development and automation using Python, OpenAI API, and TensorFlow.",
-
-            // Footer
-            footer_rights: "Sandro Qatamadze | All Rights Reserved"
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 0.5;
+            this.speedX = Math.random() * 1 - 0.5;
+            this.speedY = Math.random() * 1 - 0.5;
+            this.color = Math.random() > 0.5 ? '#00ff88' : '#667eea';
         }
-    };
 
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+
+            if (this.x > canvas.width) this.x = 0;
+            if (this.x < 0) this.x = canvas.width;
+            if (this.y > canvas.height) this.y = 0;
+            if (this.y < 0) this.y = canvas.height;
+        }
+
+        draw() {
+            ctx.fillStyle = this.color;
+            ctx.globalAlpha = 0.3;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    function initParticles() {
+        particles = [];
+        for (let i = 0; i < 50; i++) {
+            particles.push(new Particle());
+        }
+    }
+    initParticles();
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.update();
+            p.draw();
+        });
+
+        particles.forEach((a, i) => {
+            particles.slice(i + 1).forEach(b => {
+                const dx = a.x - b.x;
+                const dy = a.y - b.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < 150) {
+                    ctx.beginPath();
+                    ctx.strokeStyle = '#00ff88';
+                    ctx.globalAlpha = 0.1 * (1 - distance / 150);
+                    ctx.lineWidth = 0.5;
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(b.x, b.y);
+                    ctx.stroke();
+                }
+            });
+        });
+
+        requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Education Data
+    const education = [
+        {
+            year: "2024-2025",
+            title: "Geolab Mobile Development",
+            titleEn: "Geolab Mobile Development",
+            desc: "მობილური აპლიკაციების დეველოპმენტი Dart-სა და Flutter-ის ტექნოლოგიებით. ასევე App Inventor-ის გამოყენება.",
+            descEn: "Mobile app development using Dart and Flutter technologies. Also covers App Inventor."
+        },
+        {
+            year: "2024-",
+            title: "SkillWill Neo University",
+            titleEn: "SkillWill Neo University",
+            desc: "ბექენდ პროგრამირება, მონაცემთა ბაზებთან მუშაობა და სერვერის არქიტექტურა.",
+            descEn: "Backend programming, working with databases, and server architecture."
+        },
+        {
+            year: "2024-2025",
+            title: "Explorium Chatbot Development",
+            titleEn: "Explorium Chatbot Development",
+            desc: "ჩეთბოტების დეველოპმენტი Python-ით, ვებ ინტეგრაცია და ნარატიული დიზაინი.",
+            descEn: "Chatbot development using Python, web integration and narrative design."
+        },
+        {
+            year: "2025",
+            title: "TBC TechSchool X Geolab",
+            titleEn: "TBC TechSchool X Geolab",
+            desc: "Front-End (HTML, CSS) და Back-End (Python) დეველოპმენტი.",
+            descEn: "Front-End (HTML, CSS) and Back-End (Python) development."
+        },
+        {
+            year: "2025",
+            title: "Algouni Front-End",
+            titleEn: "Algouni Front-End",
+            desc: "Front-End დეველოპმენტი HTML, CSS და JavaScript-ით.",
+            descEn: "Front-End development with HTML, CSS and JavaScript."
+        },
+        {
+            year: "2024-",
+            title: "Chiatura Multifunctional Center",
+            titleEn: "Chiatura Multifunctional Center",
+            desc: "რობოტიქსი, IT ქსელები და მართვა, AI (GENAIEDU), ვებ დეველოპმენტი (Java, Python), Android (Kotlin).",
+            descEn: "Robotics, IT Networks & Management, AI (GENAIEDU), Web Development (Java, Python), Android (Kotlin)."
+        },
+        {
+            year: "2025-",
+            title: "UniLab (IliaUni)",
+            titleEn: "UniLab (IliaUni)",
+            desc: "ვებ დეველოპმენტი (Python), ფრონტენდი (HTML, CSS, JS), C++, სამეცნიერო Python.",
+            descEn: "Web Development (Python), Frontend (HTML, CSS, JS), C++, Scientific Python."
+        },
+        {
+            year: "2025-",
+            title: "Coursera - Google Cloud",
+            titleEn: "Coursera - Google Cloud",
+            desc: "AI და მანქანური სწავლება Google Cloud-ზე, Vertex AI.",
+            descEn: "AI and Machine Learning on Google Cloud, Vertex AI."
+        },
+        {
+            year: "2025-",
+            title: "Georgian AI Association",
+            titleEn: "Georgian AI Association",
+            desc: "Python, Pandas, ხაზოვანი ალგებრა, მანქანური სწავლების საფუძვლები.",
+            descEn: "Python, Pandas, Linear Algebra, Machine Learning fundamentals."
+        },
+        {
+            year: "2025",
+            title: "TechWorld with Nana",
+            titleEn: "TechWorld with Nana",
+            desc: "IT-ის საწყისები - კომპიუტერული სისტემები, ქსელები, პროგრამირების საფუძვლები.",
+            descEn: "IT Beginner's Course - computer systems, networking, programming fundamentals."
+        }
+    ];
+
+    // Experience Data
+    const experiences = [
+        {
+            company: "Nebula AI Hub",
+            position: "Flutter Mobile Developer",
+            positionEn: "Flutter Mobile Developer",
+            date: "Jan 2026 – Present | Georgia · Hybrid",
+            desc: [
+                "კროს-პლატფორმული აპების დეველოპმენტი Flutter-ით",
+                "Firebase-ის ინტეგრაცია (Auth, Firestore, Notifications)",
+                "BLoC, Cubit, Provider და Riverpod state management",
+                "AI ფუნქციების ინტეგრაცია მობილურ აპებში"
+            ],
+            descEn: [
+                "Cross-platform app development using Flutter",
+                "Firebase integration (Auth, Firestore, Notifications)",
+                "State management with BLoC, Cubit, Provider and Riverpod",
+                "AI features integration in mobile applications"
+            ],
+            techs: ["flutter", "dart", "firebase", "python", "tensorflow"]
+        },
+        {
+            company: "PetC",
+            position: "Flutter Developer (Internship)",
+            positionEn: "Flutter Developer (Internship)",
+            date: "Nov 2025 - Present | Georgia, Remote",
+            desc: [
+                "კროს-პლატფორმული აპლიკაციების დეველოპმენტი",
+                "Firebase ინტეგრაცია",
+                "Cubit / Bloc state management"
+            ],
+            descEn: [
+                "Cross-platform application development",
+                "Firebase integration",
+                "Cubit / Bloc state management"
+            ],
+            techs: ["flutter", "dart", "firebase"]
+        },
+        {
+            company: "Komokie",
+            position: "Flutter Developer",
+            positionEn: "Flutter Developer",
+            date: "Nov 2025 – Present | Georgia, Hybrid",
+            desc: [
+                "Flutter-ის გამოყენებით კროს-პლატფორმული აპების დეველოპმენტი",
+                "Firebase-ის ინტეგრაცია",
+                "რესპონსიული UI ანიმაციებით"
+            ],
+            descEn: [
+                "Cross-platform app development using Flutter",
+                "Firebase integration",
+                "Responsive UI with animations"
+            ],
+            techs: ["flutter", "dart", "firebase"]
+        },
+        {
+            company: "Upwork",
+            position: "Web & Mobile Developer",
+            positionEn: "Web & Mobile Developer",
+            date: "Sep 2025 – Present | Georgia, Hybrid",
+            desc: [
+                "კროს-პლატფორმული აპლიკაციების შექმნა Flutter-ით",
+                "ვებსაიტების დეველოპმენტი Django-სა და Flask-ით",
+                "რესპონსიური UI"
+            ],
+            descEn: [
+                "Cross-platform app creation using Flutter",
+                "Website development with Django and Flask",
+                "Responsive UI"
+            ],
+            techs: ["flutter", "django", "flask", "python"]
+        },
+        {
+            company: "Unilab",
+            position: "Python Developer (Trainee)",
+            positionEn: "Python Developer (Trainee)",
+            date: "Sep 2025 - Nov 2025 | Georgia, Hybrid",
+            desc: [
+                "ვებსაიტების დეველოპმენტი Flask-ით",
+                "API-ების ინტეგრაცია FastAPI-ს გამოყენებით",
+                "მონაცემთა ბაზებთან მუშაობა"
+            ],
+            descEn: [
+                "Website development using Flask",
+                "API integration using FastAPI",
+                "Database management"
+            ],
+            techs: ["python", "flask", "fastapi", "mysql"]
+        }
+    ];
+
+    // Certificates Data
+    const certificates = [
+        { id: 1, title: "Masterclass: Fully Dynamic Pac-Man Game", category: "web", issuer: "Udemy", date: "2024", image: "images/pacman.jpg" },
+        { id: 2, title: "Promoting User Management on Mobile", category: "mobile", issuer: "Coursera", date: "2024", image: "images/usermanagement.jpg" },
+        { id: 3, title: "IT Beginner's Course", category: "other", issuer: "TBC", date: "2024", image: "images/tbcit.jpg" },
+        { id: 4, title: "TBC TechSchool X Geolab Mobile", category: "mobile", issuer: "TBC X Geolab", date: "2025", image: "images/tbcmobile.jpg" },
+        { id: 5, title: "TBC TechSchool X Geolab Front-End", category: "web", issuer: "TBC X Geolab", date: "2025", image: "images/tbcfront.jpg" },
+        { id: 6, title: "TBC TechSchool X Geolab Back-End", category: "backend", issuer: "TBC X Geolab", date: "2025", image: "images/tbcpythongeo.png" },
+        { id: 7, title: "Civic Education Hackathon", category: "other", issuer: "Geolab", date: "2024", image: "images/geolabcivic.jpg" },
+        { id: 8, title: "Java Programming", category: "backend", issuer: "ProOrient", date: "2024", image: "images/sertifikati.jpg" },
+        { id: 9, title: "C++ Fundamentals", category: "backend", issuer: "ProOrient", date: "2024", image: "images/c++.jpg" },
+        { id: 10, title: "Web Development", category: "web", issuer: "Chiatura Center", date: "2024", image: "images/WEB.jpg" },
+        { id: 11, title: "App Development", category: "mobile", issuer: "Geolab", date: "2024", image: "images/certificate.jpg" },
+        { id: 12, title: "GENAIEdu (AI)", category: "ai", issuer: "GENAIEDU", date: "2024", image: "images/AI.png" },
+        { id: 13, title: "Python Programming", category: "backend", issuer: "UniLab", date: "2025", image: "images/unilab.png" },
+        { id: 14, title: "AI and Machine Learning on Google Cloud", category: "ai", issuer: "Coursera", date: "2025", image: "images/coursera.jpg" },
+        { id: 15, title: "Skillwill Backend Development", category: "backend", issuer: "Skillwill", date: "2025", image: "images/skillwilli.png" },
+        { id: 16, title: "Flutter: Two-Screen App", category: "mobile", issuer: "Packt", date: "2025", image: "images/flutter.jpeg" },
+        { id: 17, title: "Introduction to Backend", category: "backend", issuer: "Meta", date: "2025", image: "images/meta.png" },
+        { id: 18, title: "Cybersecurity Fundamentals", category: "other", issuer: "Bank of Georgia", date: "2025", image: "images/cybersecurity.png" },
+        { id: 19, title: "Django Web Framework", category: "web", issuer: "Meta", date: "2025", image: "images/django.jpeg" },
+        { id: 20, title: "Java Fundamentals", category: "backend", issuer: "Board Infinity", date: "2025", image: "images/javaboardinfinity.png" },
+        { id: 21, title: "Django With Tailwind CSS", category: "web", issuer: "Packt", date: "2025", image: "images/djangotail.png" },
+        { id: 22, title: "Generative AI For Everyone", category: "ai", issuer: "DeepLearning.AI", date: "2025", image: "images/deeplearningai.png" },
+        { id: 23, title: "Data Persistence & Firebase", category: "mobile", issuer: "Packt", date: "2025", image: "images/firebase.png" },
+        { id: 24, title: "Learn Python", category: "backend", issuer: "Scrimba", date: "2025", image: "images/scrimba1-1.png" },
+        { id: 25, title: "Core Java Foundations", category: "backend", issuer: "LearningKts", date: "2025", image: "images/learnkts.png" },
+        { id: 26, title: "Tic Tac Toe Game", category: "other", issuer: "EDUCBA", date: "2025", image: "images/tictactoe.png" },
+        { id: 27, title: "Programming with Golang", category: "backend", issuer: "Edureka", date: "2025", image: "images/goEdureka.jpeg" },
+        { id: 28, title: "Programming in Kotlin", category: "mobile", issuer: "Meta", date: "2025", image: "images/kotlinmeta.webp" },
+        { id: 29, title: "Pymongo Course", category: "backend", issuer: "EDUCBA", date: "2025", image: "images/pymongo.png" },
+        { id: 30, title: "Flutter Internship", category: "mobile", issuer: "PetC", date: "2025", image: "images/petc.jpg" }
+    ];
+
+    // Projects Data
+    const projects = [
+        {
+            id: 1,
+            title: "ვეფხისტყაოსანი",
+            titleEn: "Vepkhistyaosani",
+            desc: "ვებსაიტი შოთა რუსთაველის ეპოსს მიძღვნილი, ადმინ პანელითა და ჩეთბოტით.",
+            descEn: "Website dedicated to Shota Rustaveli's epic poem with admin panel and chatbot.",
+            image: "images/vepkhi.jpg",
+            link: "https://vepkhistyaosani.onrender.com/",
+            techs: ["python", "flask", "html", "css", "javascript", "firebase"],
+            icon: "fa-book"
+        },
+        {
+            id: 2,
+            title: "ვეფხისტყაოსანი (Mobile)",
+            titleEn: "Vepkhistyaosani Mobile",
+            desc: "მობილური აპლიკაცია შოთა რუსთაველის პოემაზე Flutter-ით.",
+            descEn: "Mobile app about Shota Rustaveli's poem built with Flutter.",
+            image: "images/vepkhi-mobile.jpg",
+            link: "https://drive.google.com/file/d/1-ZZ0HzJLyrsZJmhJ01o_LblqNhI-W-P3/view?usp=sharing",
+            techs: ["flutter", "dart"],
+            icon: "fa-mobile-alt"
+        },
+        {
+            id: 3,
+            title: "ტურიზმის საიტი - ჭიათურა",
+            titleEn: "Tourism Website - Chiatura",
+            desc: "საიტი ქალაქ ჭიათურის შესახებ, დასავლეთ საქართველო.",
+            descEn: "Website about city of Chiatura, West Georgia.",
+            image: "images/chiatura.jpg",
+            link: "https://sandrickson.github.io/SANDROTRAVELINCHIATURA/",
+            techs: ["html", "css", "javascript"],
+            icon: "fa-mountain"
+        },
+        {
+            id: 4,
+            title: "Psychobot",
+            titleEn: "Psychobot",
+            desc: "ფსიქოლოგიური ბოტი მენტალური ჯანმრთელობის მხარდაჭერისთვის.",
+            descEn: "Psychological bot for mental health support.",
+            image: "images/psychobot.jpg",
+            link: "https://psychobot-4mkv.onrender.com/",
+            techs: ["python", "flask", "openai"],
+            icon: "fa-brain"
+        },
+        {
+            id: 5,
+            title: "CIVLAB",
+            titleEn: "CIVLAB",
+            desc: "სამოქალაქო განათლების ჰაკათონის აპლიკაცია. ორენოვანი (ქართული/ინგლისური).",
+            descEn: "Civic Education Hackathon app. Bilingual (Georgian/English).",
+            image: "images/civlab.jpg",
+            link: "https://drive.google.com/file/d/1cUeuNnM-a1v1oAuC2kAubmszUjUEnWT7/view",
+            techs: ["flutter", "dart"],
+            icon: "fa-landmark"
+        },
+        {
+            id: 6,
+            title: "Storybook",
+            titleEn: "Storybook",
+            desc: "საგანმანათლებლო აპი ქართული ენის სასწავლებლად ბავშვებისთვის.",
+            descEn: "Educational app for Georgian children to learn language.",
+            image: "images/storybook.jpg",
+            link: "#",
+            techs: ["flutter", "dart"],
+            icon: "fa-book-open"
+        },
+        {
+            id: 7,
+            title: "მედეა - AI ფსიქოლოგი",
+            titleEn: "Medea - AI Psychologist",
+            desc: "ქართული AI ფსიქოლოგი AnimaChatbotics პლატფორმაზე.",
+            descEn: "Georgian AI psychologist on AnimaChatbotics platform.",
+            image: "images/medea.jpg",
+            link: "https://www.animachatbotics.com/chatbot/Chat/4444",
+            techs: ["python", "ai"],
+            icon: "fa-user-md"
+        },
+        {
+            id: 8,
+            title: "ეკა - AI გიდი",
+            titleEn: "Eka - AI Guide",
+            desc: "AI გიდი ჭიათურაში AnimaChatbotics პლატფორმაზე.",
+            descEn: "AI Guide of Chiatura on AnimaChatbotics platform.",
+            image: "images/eka.jpg",
+            link: "https://www.animachatbotics.com/chatbot/Chat/4449",
+            techs: ["python", "ai"],
+            icon: "fa-map-marked-alt"
+        },
+        {
+            id: 9,
+            title: "AI Image Generator",
+            titleEn: "AI Image Generator",
+            desc: "სურათების გენერატორი Google AI Studio-ს მეშვეობით.",
+            descEn: "Image generator using Google AI Studio.",
+            image: "images/ai-image.jpg",
+            link: "https://texttoimage-j8l0.onrender.com",
+            techs: ["python", "google-ai"],
+            icon: "fa-image"
+        },
+        {
+            id: 10,
+            title: "სურათის კონვერტორი PDF-ში",
+            titleEn: "Image to PDF Converter",
+            desc: "გადააქციეთ სურათები PDF ფორმატში მარტივად.",
+            descEn: "Convert images to PDF format easily.",
+            image: "images/pdf-converter.jpg",
+            link: "https://imagepdfconverter.onrender.com/",
+            techs: ["python", "flask"],
+            icon: "fa-file-pdf"
+        },
+        {
+            id: 11,
+            title: "ტრანსლატორის აპი",
+            titleEn: "Translator App",
+            desc: "მთარგმნელი აპლიკაცია Google Translate API-ით.",
+            descEn: "Translator app using Google Translate API.",
+            image: "images/translator.jpg",
+            link: "https://drive.google.com/file/d/1GX-hibFHVpl3zkexTYfsGyGcfOUfkTP4/view",
+            techs: ["flutter", "dart", "api"],
+            icon: "fa-language"
+        },
+        {
+            id: 12,
+            title: "Sandricksoni AI Chatbot",
+            titleEn: "Sandricksoni AI Chatbot",
+            desc: "AI ჩეთბოტი OpenAI API-ს გამოყენებით.",
+            descEn: "AI chatbot using OpenAI API.",
+            image: "images/sandricksoni.jpg",
+            link: "https://sandricksonichatbot.onrender.com/",
+            techs: ["python", "flask", "openai", "javascript"],
+            icon: "fa-robot"
+        },
+        {
+            id: 13,
+            title: "ამინდის აპლიკაცია",
+            titleEn: "Weather App",
+            desc: "ამინდის პროგნოზი Vue.js-ით.",
+            descEn: "Weather forecast app using Vue.js.",
+            image: "images/weather.jpg",
+            link: "https://vue-weather-app-tsdx.onrender.com",
+            techs: ["vue", "javascript"],
+            icon: "fa-cloud-sun"
+        },
+        {
+            id: 14,
+            title: "Tic Tac Toe",
+            titleEn: "Tic Tac Toe",
+            desc: "კლასიკური თამაში React-ით.",
+            descEn: "Classic game built with React.",
+            image: "images/tictactoe.jpg",
+            link: "https://tictactoe-8g9g.onrender.com/",
+            techs: ["react", "javascript"],
+            icon: "fa-gamepad"
+        },
+        {
+            id: 15,
+            title: "სოციალური ქსელი",
+            titleEn: "Social Network",
+            desc: "სრულფასოვანი სოციალური მედია პლატფორმა Django-ზე.",
+            descEn: "Full-featured social media platform using Django.",
+            image: "images/social.jpg",
+            link: "https://social-site-using-django-by-sandricksoni.onrender.com",
+            techs: ["python", "django", "sqlite", "bootstrap"],
+            icon: "fa-users"
+        },
+        {
+            id: 16,
+            title: "სიახლეების აპი",
+            titleEn: "News App",
+            desc: "სიახლეების აპლიკაცია React.js-ით.",
+            descEn: "News application using React.js.",
+            image: "images/news.jpg",
+            link: "https://newsapp-sxcu.onrender.com",
+            techs: ["react", "javascript", "api"],
+            icon: "fa-newspaper"
+        },
+        {
+            id: 17,
+            title: "ვიდეო ზარი",
+            titleEn: "Video Calling",
+            desc: "ვიდეო ზარების აპლიკაცია Django & AgoraRTC-ით.",
+            descEn: "Video calling app using Django & AgoraRTC.",
+            image: "images/video-call.jpg",
+            link: "https://video-call-site-4lfd.onrender.com",
+            techs: ["python", "django", "agora", "webrtc"],
+            icon: "fa-video"
+        },
+        {
+            id: 18,
+            title: "PetC",
+            titleEn: "PetC",
+            desc: "პირველი ქართული პლატფორმა სადაც შინაურ ცხოველებს აქვთ საკუთარი პროფილები.",
+            descEn: "First Georgian platform where pets have their own profiles.",
+            image: "images/petc.jpg",
+            link: "https://apps.apple.com/us/app/petc-app/id6749932751",
+            techs: ["flutter", "dart", "firebase"],
+            icon: "fa-paw"
+        }
+    ];
+
+    // Render Education
+    function renderEducation() {
+        const container = document.getElementById('education-container');
+        container.innerHTML = education.map((edu, index) => `
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="${index * 100}">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">${edu.year}</div>
+                    <h3 class="text-xl font-bold mb-2 text-[#00ff88]">${currentLang === 'ka' ? edu.title : edu.titleEn}</h3>
+                    <p class="opacity-80 text-sm">${currentLang === 'ka' ? edu.desc : edu.descEn}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Render Experience
+    function renderExperience() {
+        const container = document.getElementById('experience-container');
+        container.innerHTML = experiences.map((exp, index) => `
+            <div class="glass rounded-2xl p-6 border-l-4 border-[#00ff88]" data-aos="fade-up" data-aos-delay="${index * 100}">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-[#00ff88]">${exp.company}</h3>
+                        <p class="text-lg font-medium">${currentLang === 'ka' ? exp.position : exp.positionEn}</p>
+                    </div>
+                    <span class="text-sm opacity-70 mt-2 md:mt-0 glass px-3 py-1 rounded-full">${exp.date}</span>
+                </div>
+                <ul class="space-y-2 mb-4 opacity-90">
+                    ${(currentLang === 'ka' ? exp.desc : exp.descEn).map(d => `<li class="flex items-start gap-2"><i class="fas fa-check-circle text-[#00ff88] mt-1"></i> ${d}</li>`).join('')}
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    ${exp.techs.map(tech => `<span class="skill-tag text-xs"><i class="devicon-${tech}-plain colored"></i> ${tech}</span>`).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Render Certificates
+    function renderCerts(certs) {
+        const grid = document.getElementById('cert-grid');
+        grid.innerHTML = certs.map(cert => `
+            <div class="cert-card glass rounded-xl overflow-hidden cursor-pointer group" onclick="openCertModal(${cert.id})" data-category="${cert.category}">
+                <div class="relative overflow-hidden">
+                    <img src="${cert.image}" alt="${cert.title}" class="cert-image w-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                        <i class="fas fa-search-plus text-3xl text-[#00ff88]"></i>
+                    </div>
+                    <div class="absolute top-2 right-2">
+                        <span class="px-2 py-1 bg-black/50 backdrop-blur rounded text-xs text-[#00ff88] border border-[#00ff88]/30">
+                            ${cert.category.toUpperCase()}
+                        </span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-sm mb-1 line-clamp-2 group-hover:text-[#00ff88] transition-colors">${cert.title}</h3>
+                    <div class="flex justify-between items-center text-xs opacity-60">
+                        <span>${cert.issuer}</span>
+                        <span>${cert.date}</span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Render Projects
+    function renderProjects() {
+        const container = document.getElementById('projects-container');
+        container.innerHTML = projects.map((project, index) => `
+            <div class="project-card cursor-pointer group" onclick="openProjectModal(${project.id})" data-aos="fade-up" data-aos-delay="${index * 50}">
+                <div class="project-image">
+                    <i class="fas ${project.icon} text-6xl text-white/30 group-hover:scale-110 transition-transform"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2 text-[#00ff88]">${currentLang === 'ka' ? project.title : project.titleEn}</h3>
+                    <p class="text-sm opacity-80 mb-4 line-clamp-2">${currentLang === 'ka' ? project.desc : project.descEn}</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${project.techs.slice(0, 3).map(tech => `<span class="tech-badge">${tech}</span>`).join('')}
+                        ${project.techs.length > 3 ? `<span class="tech-badge">+${project.techs.length - 3}</span>` : ''}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Filter Certificates
+    function filterCerts(category) {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('onclick').includes(category)) {
+                btn.classList.add('active');
+            }
+        });
+
+        const filtered = category === 'all' ? certificates : certificates.filter(c => c.category === category);
+        const grid = document.getElementById('cert-grid');
+        grid.style.opacity = '0';
+
+        setTimeout(() => {
+            renderCerts(filtered);
+            grid.style.opacity = '1';
+        }, 300);
+    }
+
+    // Search Certificates
+    function searchCerts() {
+        const query = document.getElementById('cert-search').value.toLowerCase();
+        const filtered = certificates.filter(cert =>
+            cert.title.toLowerCase().includes(query) ||
+            cert.issuer.toLowerCase().includes(query)
+        );
+        renderCerts(filtered);
+    }
+
+    // Certificate Modal
+    function openCertModal(id) {
+        const cert = certificates.find(c => c.id === id);
+        if (!cert) return;
+
+        document.getElementById('modal-img').src = cert.image;
+        document.getElementById('modal-title').textContent = cert.title;
+        document.getElementById('modal-issuer').textContent = cert.issuer + ' • ' + cert.date;
+
+        document.getElementById('cert-modal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertModal(event) {
+        if (!event || event.target === document.getElementById('cert-modal') || event.target.classList.contains('close-modal')) {
+            document.getElementById('cert-modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    }
+
+    // Project Modal
+    function openProjectModal(id) {
+        const project = projects.find(p => p.id === id);
+        if (!project) return;
+
+        document.getElementById('project-modal-title').textContent = currentLang === 'ka' ? project.title : project.titleEn;
+        document.getElementById('project-modal-desc').textContent = currentLang === 'ka' ? project.desc : project.descEn;
+        document.getElementById('project-modal-link').href = project.link;
+        document.getElementById('project-modal-icon').className = `fas ${project.icon} text-6xl text-white/50`;
+
+        const techsContainer = document.getElementById('project-modal-techs');
+        techsContainer.innerHTML = project.techs.map(tech =>
+            `<span class="px-3 py-1 bg-[#00ff88]/10 text-[#00ff88] rounded-full text-sm border border-[#00ff88]/30">${tech}</span>`
+        ).join('');
+
+        document.getElementById('project-modal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal(event) {
+        if (!event || event.target === document.getElementById('project-modal') || event.target.classList.contains('close-modal')) {
+            document.getElementById('project-modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    }
+
+    // Typing Effect
+    const texts = {
+        ka: ['Fullstack დეველოპერი', 'მობილური დეველოპერი', 'AI სპეციალისტი', 'Flutter დეველოპერი'],
+        en: ['Fullstack Developer', 'Mobile Developer', 'AI Specialist', 'Flutter Developer']
+    };
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
     let currentLang = 'ka';
 
+    function type() {
+        const currentText = texts[currentLang][textIndex];
+        const typingElement = document.getElementById('typing-text');
+
+        if (isDeleting) {
+            typingElement.textContent = currentText.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            typingElement.textContent = currentText.substring(0, charIndex + 1);
+            charIndex++;
+        }
+
+        let typeSpeed = isDeleting ? 50 : 100;
+
+        if (!isDeleting && charIndex === currentText.length) {
+            typeSpeed = 2000;
+            isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            textIndex = (textIndex + 1) % texts[currentLang].length;
+            typeSpeed = 500;
+        }
+
+        setTimeout(type, typeSpeed);
+    }
+
+    // Language Switcher
     function changeLanguage(lang) {
         currentLang = lang;
         localStorage.setItem('language', lang);
 
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
         document.getElementById(`btn-${lang}`).classList.add('active');
 
+        document.documentElement.lang = lang;
+
         // Update text content
-        document.querySelectorAll('[data-i18n]').forEach(element => {
-            const key = element.getAttribute('data-i18n');
+        const elements = document.querySelectorAll('[data-i18n]');
+        elements.forEach(el => {
+            const key = el.getAttribute('data-i18n');
             if (translations[lang][key]) {
-                if (element.hasAttribute('data-i18n-attr')) {
-                    const attr = element.getAttribute('data-i18n-attr');
-                    element.setAttribute(attr, translations[lang][key]);
-                } else {
-                    element.textContent = translations[lang][key];
-                }
+                el.textContent = translations[lang][key];
             }
         });
 
         // Update placeholders
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
-            const key = element.getAttribute('data-i18n-placeholder');
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
             if (translations[lang][key]) {
-                element.placeholder = translations[lang][key];
+                el.placeholder = translations[lang][key];
             }
         });
 
-        document.documentElement.lang = lang;
+        // Re-render dynamic content
+        renderEducation();
+        renderExperience();
+        renderProjects();
+
+        // Reset typing
+        textIndex = 0;
+        charIndex = 0;
+        isDeleting = false;
     }
 
+    // Theme Toggle
     function toggleTheme() {
         document.body.classList.toggle('light-mode');
         const isLight = document.body.classList.contains('light-mode');
@@ -1175,47 +1479,123 @@
         document.getElementById('theme-toggle').textContent = isLight ? '☀️' : '🌙';
     }
 
+    // Mobile Menu
     function toggleMobileMenu() {
-        document.getElementById('mobile-menu').classList.toggle('hidden');
+        document.getElementById('mobile-menu').classList.toggle('active');
     }
 
-    function toggleFaq(element) {
-        element.classList.toggle('active');
+    // Form Handler
+    function handleSubmit(e) {
+        e.preventDefault();
+        alert(currentLang === 'ka' ? 'მესიჯი გაგზავნილია!' : 'Message sent successfully!');
+        e.target.reset();
     }
 
-    // Typing effect
-    const professions = {
-        ka: ['Fullstack დეველოპერი', 'მობილური დეველოპერი', 'AI ენთუზიასტი', 'Flutter დეველოპერი'],
-        en: ['Fullstack Developer', 'Mobile Developer', 'AI Enthusiast', 'Flutter Developer']
+    // Translations
+    const translations = {
+        ka: {
+            brand_name: "სანდრო",
+            nav_home: "მთავარი",
+            nav_about: "ჩემ შესახებ",
+            nav_education: "განათლება",
+            nav_experience: "გამოცდილება",
+            nav_cert: "სერთიფიკატები",
+            nav_projects: "პროექტები",
+            nav_contact: "კონტაქტი",
+            hero_badge: "Fullstack დეველოპერი",
+            hero_hi: "გამარჯობა, მე ვარ",
+            hero_desc: "ვაპროგრამებ ვებსაიტებს, მობილურ აპლიკაციებს და ჩეთბოტებს — სწრაფად, ეფექტურად და ხელმისაწვდომ ფასად.",
+            view_work: "ნამუშევრების ნახვა",
+            download_cv: "CV ჩამოტვირთვა",
+            about_title: "ჩემ შესახებ",
+            about_p1: "გამარჯობა! მე ვარ სანდრო ქათამაძე — გულშემატკივარი Fullstack, მობილური და Arduino დეველოპერი, ასევე ნარატიული დიზაინერი.",
+            about_p2: "ჩემი თავგადასავალი დაიწყო 13 წლის ასაკში, როცა HTML, CSS და JavaScript-ით ვსწავლობდი ვებსაიტების შექმნას.",
+            about_p3: "სწორედ მაშინ შევუერთდი TBC ბანკს და Geolab-ს, სადაც განვახორციელე ექსპერტიზა მობილურ დეველოპმენტსა და ფრონტენდ ტექნოლოგიებში.",
+            years_exp: "წელი გამოცდილება",
+            projects_count: "პროექტი",
+            certs_count: "სერთიფიკატი",
+            tech_count: "ტექნოლოგია",
+            edu_title: "განათლება",
+            edu_courses: "კურსები",
+            exp_title: "სამუშაო გამოცდილება",
+            cert_title: "სერთიფიკატები",
+            cert_subtitle: "მუდმივი სწავლება და პროფესიული განვითარება. აირჩიეთ კატეგორია ან მოძებნეთ კონკრეტული სერთიფიკატი.",
+            total_certs: "სულ",
+            org_count: "ორგანიზაცია",
+            period: "პერიოდი",
+            filter_all: "ყველა",
+            filter_web: "ვებ დეველოპმენტი",
+            filter_mobile: "მობილური",
+            filter_ai: "AI & ML",
+            filter_backend: "Backend",
+            filter_other: "სხვა",
+            search_placeholder: "მოძებნეთ სერთიფიკატი...",
+            verify_cert: "დაადასტურეთ",
+            projects_title: "პროექტები",
+            projects_subtitle: "რეალური პროექტები რეალური ტექნოლოგიებით. მობილური აპები, ვებსაიტები, AI ჩეთბოტები და სხვა.",
+            skills_title: "უნარები",
+            skills_langs: "პროგრამირების ენები",
+            skills_frameworks: "ფრეიმვორქები",
+            skills_tools: "ხელსაწყოები",
+            contact_title: "დამიკავშირდით",
+            form_name: "სახელი",
+            form_email: "ელფოსტა",
+            form_message: "მესიჯი",
+            send_btn: "გაგზავნა",
+            footer_rights: "სანდრო ქათამაძე. ყველა უფლება დაცულია."
+        },
+        en: {
+            brand_name: "Sandro",
+            nav_home: "Home",
+            nav_about: "About",
+            nav_education: "Education",
+            nav_experience: "Experience",
+            nav_cert: "Certifications",
+            nav_projects: "Projects",
+            nav_contact: "Contact",
+            hero_badge: "Fullstack Developer",
+            hero_hi: "Hey there! I'm",
+            hero_desc: "I design and develop websites, mobile apps, and chatbots — quickly, efficiently, and at affordable rates.",
+            view_work: "View My Work",
+            download_cv: "Download CV",
+            about_title: "About Me",
+            about_p1: "Hey there! I'm Sandro Qatamadze — a passionate Fullstack, Mobile, and Arduino Developer, as well as a Narrative Designer.",
+            about_p2: "My journey started at age 13, learning to create websites with HTML, CSS, and JavaScript.",
+            about_p3: "I joined TBC Bank and Geolab, where I honed my expertise in mobile development and frontend technologies.",
+            years_exp: "Years Experience",
+            projects_count: "Projects",
+            certs_count: "Certificates",
+            tech_count: "Technologies",
+            edu_title: "Education",
+            edu_courses: "Courses",
+            exp_title: "Work Experience",
+            cert_title: "Certifications",
+            cert_subtitle: "Continuous learning and professional development. Choose a category or search for specific certificates.",
+            total_certs: "Total",
+            org_count: "Organizations",
+            period: "Period",
+            filter_all: "All",
+            filter_web: "Web Development",
+            filter_mobile: "Mobile",
+            filter_ai: "AI & ML",
+            filter_backend: "Backend",
+            filter_other: "Other",
+            search_placeholder: "Search certificates...",
+            verify_cert: "Verify Certificate",
+            projects_title: "My Projects",
+            projects_subtitle: "Real projects with real technologies. Mobile apps, websites, AI chatbots and more.",
+            skills_title: "Skills & Technologies",
+            skills_langs: "Programming Languages",
+            skills_frameworks: "Frameworks",
+            skills_tools: "Tools",
+            contact_title: "Contact Me",
+            form_name: "Your Name",
+            form_email: "Email",
+            form_message: "Your Message",
+            send_btn: "Send Message",
+            footer_rights: "Sandro Qatamadze. All Rights Reserved."
+        }
     };
-
-    let professionIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    const typingElement = document.getElementById('typing-text');
-
-    function type() {
-        const current = professions[currentLang][professionIndex];
-
-        if (isDeleting) {
-            typingElement.textContent = current.substring(0, charIndex - 1);
-            charIndex--;
-        } else {
-            typingElement.textContent = current.substring(0, charIndex + 1);
-            charIndex++;
-        }
-
-        if (!isDeleting && charIndex === current.length) {
-            isDeleting = true;
-            setTimeout(type, 2000);
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            professionIndex = (professionIndex + 1) % professions[currentLang].length;
-            setTimeout(type, 500);
-        } else {
-            setTimeout(type, isDeleting ? 50 : 100);
-        }
-    }
 
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
@@ -1228,6 +1608,16 @@
         if (savedTheme === 'light') {
             document.body.classList.add('light-mode');
             document.getElementById('theme-toggle').textContent = '☀️';
+        }
+
+        renderCerts(certificates);
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeCertModal();
+            closeProjectModal();
         }
     });
 </script>
